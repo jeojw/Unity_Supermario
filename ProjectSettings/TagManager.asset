@@ -7,6 +7,7 @@ TagManager:
   - Ground
   - HeadCollider
   - StepCollider
+  - SideCollider
   layers:
   - Default
   - TransparentFX

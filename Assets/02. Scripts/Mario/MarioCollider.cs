@@ -1,23 +1,44 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 public class MarioCollider : MonoBehaviour
 {
-    private BoxCollider2D headCollider;
-    private BoxCollider2D stepCollider;
+    private Collider2D headCollider;
+    private Collider2D stepCollider;
+    private List<Collider2D> sideColliders = new();
     private MarioCtrl marioCtrl;
 
     private void Awake()
     {
-        headCollider = GameObject.FindWithTag("HeadCollider").GetComponent<BoxCollider2D>();
-        stepCollider = GameObject.FindWithTag("StepCollider").GetComponent<BoxCollider2D>();
+        Collider2D[] colliders = GetComponentsInChildren<Collider2D>();
+        foreach (Collider2D col in colliders)
+        {
+            if (col.CompareTag("HeadCollider"))
+            {
+                headCollider = col;
+            }
+            else if (col.CompareTag("StepCollider"))
+            {
+                stepCollider = col;
+            }
+            else if (col.CompareTag("SideCollider"))
+            {
+                sideColliders.Add(col);
+            }
+        }
+
         marioCtrl = GetComponent<MarioCtrl>();
     }
 
     private void OnCollisionEnter2D(Collision2D collision)
     {
-        if (collision.transform.CompareTag("Ground") && collision.otherCollider == stepCollider)
+        if (collision.transform.CompareTag("Ground"))
         {
-            marioCtrl.IsGrounded = true;
+            if (collision.otherCollider == stepCollider &&
+                !sideColliders.Contains(collision.otherCollider))
+            {
+                marioCtrl.IsGrounded = true;
+            }
         }
 
         if (collision.transform.CompareTag("Ground") && collision.otherCollider == headCollider)
