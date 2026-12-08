@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 7543319677457564869}
   - component: {fileID: 8352578535631615270}
   - component: {fileID: 5417419451952427036}
+  - component: {fileID: 2645520931465482195}
   m_Layer: 0
   m_Name: Brick
   m_TagString: Ground
@@ -138,3 +139,15 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 0.16, y: 0.16}
   m_EdgeRadius: 0
+--- !u!114 &2645520931465482195
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5525562591038823109}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 443ec284f962bf840a4f0a1f5e033be3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Block
