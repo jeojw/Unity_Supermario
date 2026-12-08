@@ -2,11 +2,11 @@ using UnityEngine;
 
 public class MarioCtrl : MonoBehaviour
 {
-    private float _walkForce = 10f;
+    private float _walkForce = 7.5f;
     private float _runForce = 15f;
     private float _jumpForce = 2f;
     private float _maxWalkSpeed = 3f;
-    private float _maxRunSpeed = 10f;
+    private float _maxRunSpeed = 5f;
     private float _maxJumpSpeed = 6f;
     private bool _isRight = true;
     private bool _isRun = true;
@@ -19,6 +19,9 @@ public class MarioCtrl : MonoBehaviour
     }
     private bool _isJump = false;
     public bool isClear;
+
+    private float h;
+    private float v;
 
     private Rigidbody2D marioRigidbody;
     private Animator marioAnim;
@@ -45,6 +48,9 @@ public class MarioCtrl : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        h = Input.GetAxisRaw("Horizontal");
+        v = Input.GetAxisRaw("Vertical");
+
         if (_isGrounded && Input.GetButton("Jump"))
         {
             _isJump = true;
@@ -56,9 +62,22 @@ public class MarioCtrl : MonoBehaviour
             _isJump = false;
         }
 
+        if ((marioRigidbody.linearVelocity.x > 0 && h < 0) ||
+            (marioRigidbody.linearVelocity.x < 0 && h > 0))
+        {
+            marioAnim.SetBool("Conversion", true);
+        }
+
+        else
+        {
+            marioAnim.SetBool("Conversion", false);
+        }
+
         marioAnim.SetBool("Grounded", _isGrounded);
 
-        if(isClear)
+        _isRun = (h != 0 && (Input.GetKey(KeyCode.RightControl) || Input.GetKey(KeyCode.LeftControl)));
+
+        if (isClear)
         {
             marioAnim.Play("Normal_Clear");
         }
@@ -66,16 +85,13 @@ public class MarioCtrl : MonoBehaviour
 
     private void FixedUpdate()
     {
-        float h = Input.GetAxisRaw("Horizontal");
-        float v = Input.GetAxisRaw("Vertical");
-
         if (h > 0)
         {
-            marioRigidbody.AddForce(new Vector2(_walkForce, 0));
+            marioRigidbody.AddForce(new Vector2(_isRun ? _runForce : _walkForce, 0));
         }
         else if (h < 0)
         {
-            marioRigidbody.AddForce(new Vector2(-_walkForce, 0));
+            marioRigidbody.AddForce(new Vector2(_isRun ? -_runForce : -_walkForce, 0));
         }
 
         if ((h > 0 && !_isRight ) ||
@@ -94,8 +110,18 @@ public class MarioCtrl : MonoBehaviour
             _isJump = false;
         }
 
-        marioRigidbody.linearVelocity = new Vector2(Mathf.Clamp(marioRigidbody.linearVelocity.x, -_maxWalkSpeed, _maxWalkSpeed),
-                                                    marioRigidbody.linearVelocity.y);
+        if (_isRun)
+        {
+            marioRigidbody.linearVelocity = new Vector2(Mathf.Clamp(marioRigidbody.linearVelocity.x, -_maxRunSpeed, _maxRunSpeed),
+                                                   marioRigidbody.linearVelocity.y);
+        }
+        else
+        {
+            marioRigidbody.linearVelocity = new Vector2(Mathf.Clamp(marioRigidbody.linearVelocity.x, -_maxWalkSpeed, _maxWalkSpeed),
+                                                   marioRigidbody.linearVelocity.y);
+        }
         marioAnim.SetFloat("Velocity.x", Mathf.Abs(h));
+
+        //Debug.Log(marioRigidbody.linearVelocity.x);
     }
 }
