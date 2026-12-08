@@ -8,6 +8,7 @@ TagManager:
   - HeadCollider
   - StepCollider
   - SideCollider
+  - RandomBox
   layers:
   - Default
   - TransparentFX
