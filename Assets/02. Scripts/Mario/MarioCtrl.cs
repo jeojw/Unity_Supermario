@@ -63,18 +63,20 @@ public class MarioCtrl : MonoBehaviour
 
     public void ChangeToGiant()
     {
+        marioAnim.Play("Base Layer.Giant Mario.Change_to_Giant");
         marioAnim.SetTrigger("Grow");
         _curType = MarioType.GIANT;
     }
 
     public void ChangeToFlower()
     {
-        marioAnim.SetTrigger("Flower");
+        marioAnim.Play("Base Layer.Flower Mario.Change_to_Giant");
         _curType = MarioType.FLOWER;
     }
 
     public void ChangeToNormal()
     {
+        marioAnim.Play("Base Layer.Flower Mario.Change_to_Giant");
         marioAnim.SetTrigger("Shrink");
         _curType = MarioType.NORMAL;
     }
