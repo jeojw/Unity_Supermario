@@ -44,9 +44,9 @@ public class MarioCollider : MonoBehaviour
             return;
         }
 
-        if (collision.transform.CompareTag("Ground") ||
-            collision.transform.CompareTag("Brick") ||
-            collision.transform.CompareTag("RandomBox"))
+        if (collision.collider.CompareTag("Ground") ||
+            collision.collider.CompareTag("Brick") ||
+            collision.collider.CompareTag("RandomBox"))
         {
             if (collision.otherCollider == stepCollider &&
                 !sideColliders.Contains(collision.otherCollider))
@@ -55,7 +55,7 @@ public class MarioCollider : MonoBehaviour
             }
         }
 
-        if (collision.transform.CompareTag("Enemy"))
+        if (collision.collider.CompareTag("Enemy"))
         {
             if (collision.otherCollider == stepCollider)
             {
@@ -69,15 +69,15 @@ public class MarioCollider : MonoBehaviour
 
         if (collision.otherCollider == headCollider)
         {
-            if (collision.transform.CompareTag("Ground"))
+            if (collision.collider.CompareTag("Ground"))
             {
 
             }
-            else if (collision.transform.CompareTag("RandomBox"))
+            else if (collision.collider.CompareTag("RandomBox"))
             {
 
             }
-            else if (collision.transform.CompareTag("Brick"))
+            else if (collision.collider.CompareTag("Brick"))
             {
 
             }
@@ -90,7 +90,7 @@ public class MarioCollider : MonoBehaviour
         {
             return;
         }
-        if (collision.transform.CompareTag("Ground") && collision.otherCollider == stepCollider)
+        if (collision.collider.CompareTag("Ground") && collision.otherCollider == stepCollider)
         {
             marioCtrl.IsGrounded = false;
         }
@@ -103,17 +103,17 @@ public class MarioCollider : MonoBehaviour
             return;            
         }
 
-        if (collision.transform.CompareTag("Mushroom"))
+        if (collision.CompareTag("Mushroom"))
         {
             marioAnim.PlayChangeToGiant();
         }
 
-        else if (collision.transform.CompareTag("Flower"))
+        else if (collision.CompareTag("Flower"))
         {
             marioAnim.PlayChangeToFlower();
         }
 
-        else if (collision.transform.CompareTag("Star"))
+        else if (collision.CompareTag("Star"))
         {
 
         }
