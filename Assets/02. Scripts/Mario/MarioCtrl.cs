@@ -10,7 +10,18 @@ public class MarioCtrl : MonoBehaviour
     private float _maxJumpSpeed = 6f;
     private bool _isRight = true;
     private bool _isRun = true;
-
+    private bool _canMove = true;
+    private bool _isInvincible = false;
+    public bool IsInvincible
+    {
+        get { return _isInvincible; }
+    }
+    private bool _isDead = false;
+    public bool IsDead
+    {
+        get { return _isDead; }
+        set { _isDead = value; }
+    }
     private bool _isGrounded = true;
     public bool IsGrounded
     {
@@ -39,11 +50,13 @@ public class MarioCtrl : MonoBehaviour
 
     private Rigidbody2D marioRigidbody;
     private Animator marioAnim;
+    private SpriteRenderer spriteRenderer;
 
     private void Awake()
     {
         marioRigidbody = GetComponent<Rigidbody2D>();
         marioAnim = GetComponent<Animator>();
+        spriteRenderer = GetComponent<SpriteRenderer>();
         _curType = MarioType.NORMAL;
     }
     //// Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -61,57 +74,94 @@ public class MarioCtrl : MonoBehaviour
         transform.localScale = theScale;
     }
 
+    public void Invincible()
+    {
+        spriteRenderer.color = new Color(0, 0, 0, 0);
+    }
+
+    public void InivincibleFinished()
+    {
+        if (_isInvincible)
+        {
+            _isInvincible = false;
+        }
+    }
+
     public void ChangeToGiant()
     {
+        _canMove = false;
+        _isInvincible = true;
         marioAnim.Play("Base Layer.Giant Mario.Change_to_Giant");
-        marioAnim.SetTrigger("Grow");
-        _curType = MarioType.GIANT;
     }
 
     public void ChangeToFlower()
     {
-        marioAnim.Play("Base Layer.Flower Mario.Change_to_Giant");
+        marioAnim.Play("Base Layer.Flower Mario.Change_to_Flower");
+        marioAnim.SetTrigger("Flower");
         _curType = MarioType.FLOWER;
     }
 
     public void ChangeToNormal()
     {
-        marioAnim.Play("Base Layer.Flower Mario.Change_to_Giant");
+        _canMove = false;
+        _isInvincible = true;
+        marioAnim.Play("Base Layer.Normal Mario.Change_to_Normal");
+    }
+
+    public void FinishedNormal()
+    {
+        _canMove = true;
         marioAnim.SetTrigger("Shrink");
         _curType = MarioType.NORMAL;
+    }
+
+    public void FinishedGiant()
+    {
+        _canMove = true;
+        _isInvincible = false;
+        marioAnim.SetTrigger("Grow");
+        _curType = MarioType.GIANT;
     }
 
     // Update is called once per frame
     void Update()
     {
-        h = Input.GetAxisRaw("Horizontal");
-        v = Input.GetAxisRaw("Vertical");
-
-        if (_isGrounded && Input.GetButton("Jump"))
+        if (_canMove && !_isDead)
         {
-            _isJump = true;
-            marioAnim.SetTrigger("Jump");
+            h = Input.GetAxisRaw("Horizontal");
+            v = Input.GetAxisRaw("Vertical");
+
+            if (_isGrounded && Input.GetButton("Jump"))
+            {
+                _isJump = true;
+                marioAnim.SetTrigger("Jump");
+            }
+
+            else if (!_isGrounded && Input.GetButtonUp("Jump"))
+            {
+                _isJump = false;
+            }
+
+            if ((marioRigidbody.linearVelocity.x > 0 && h < 0) ||
+                (marioRigidbody.linearVelocity.x < 0 && h > 0))
+            {
+                marioAnim.SetBool("Conversion", true);
+            }
+
+            else
+            {
+                marioAnim.SetBool("Conversion", false);
+            }
+
+            marioAnim.SetBool("Grounded", _isGrounded);
+
+            _isRun = (h != 0 && (Input.GetKey(KeyCode.RightControl) || Input.GetKey(KeyCode.LeftControl)));
         }
 
-        else if (!_isGrounded && Input.GetButtonUp("Jump"))
+        else if (_isDead)
         {
-            _isJump = false;
+            marioAnim.Play("Base Layer.Normal Mario.Death");
         }
-
-        if ((marioRigidbody.linearVelocity.x > 0 && h < 0) ||
-            (marioRigidbody.linearVelocity.x < 0 && h > 0))
-        {
-            marioAnim.SetBool("Conversion", true);
-        }
-
-        else
-        {
-            marioAnim.SetBool("Conversion", false);
-        }
-
-        marioAnim.SetBool("Grounded", _isGrounded);
-
-        _isRun = (h != 0 && (Input.GetKey(KeyCode.RightControl) || Input.GetKey(KeyCode.LeftControl)));
 
         if (isClear)
         {
@@ -121,6 +171,11 @@ public class MarioCtrl : MonoBehaviour
 
     private void FixedUpdate()
     {
+        if (!_canMove)
+        {
+            marioRigidbody.linearVelocity = Vector2.zero;
+        }
+
         if (h > 0)
         {
             marioRigidbody.AddForce(new Vector2(_isRun ? _runForce : _walkForce, 0));

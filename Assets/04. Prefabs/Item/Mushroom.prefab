@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 6494458211046201413}
   - component: {fileID: -5492438867170174935}
   - component: {fileID: 117968991262255340}
-  - component: {fileID: 287446360515551086}
+  - component: {fileID: 4661950828558415725}
   m_Layer: 0
   m_Name: Mushroom
   m_TagString: Mushroom
@@ -162,7 +162,7 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
---- !u!114 &287446360515551086
+--- !u!114 &4661950828558415725
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -171,6 +171,6 @@ MonoBehaviour:
   m_GameObject: {fileID: 4032663788910416831}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 73521fe1418cf824582ead745f51514b, type: 3}
+  m_Script: {fileID: 11500000, guid: a6f3e80b0d49b7045975054044bcdb00, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Item
+  m_EditorClassIdentifier: Assembly-CSharp::Mushroom

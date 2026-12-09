@@ -6,6 +6,8 @@ public class MarioCollider : MonoBehaviour
     private Collider2D headCollider;
     private Collider2D stepCollider;
     private List<Collider2D> sideColliders = new();
+
+    private Collider2D bodyCollider;
     private MarioCtrl marioCtrl;
     private Animator marioAnim;
 
@@ -27,6 +29,7 @@ public class MarioCollider : MonoBehaviour
                 sideColliders.Add(col);
             }
         }
+        bodyCollider = GetComponent<Collider2D>();
 
         marioCtrl = GetComponent<MarioCtrl>();
     }
@@ -71,24 +74,39 @@ public class MarioCollider : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
-        if (collision.transform.CompareTag("Mushroom"))
+        if (!marioCtrl.IsInvincible)
         {
-            marioCtrl.ChangeToGiant();
-        }
+            if (collision.transform.CompareTag("Mushroom"))
+            {
+                marioCtrl.ChangeToGiant();
+            }
 
-        else if (collision.transform.CompareTag("Flower"))
-        {
-            marioCtrl.ChangeToFlower();
-        }
+            else if (collision.transform.CompareTag("Flower"))
+            {
+                marioCtrl.ChangeToFlower();
+            }
 
-        else if (collision.transform.CompareTag("Star"))
-        {
+            else if (collision.transform.CompareTag("Star"))
+            {
 
-        }
+            }
 
-        else if (collision.transform.CompareTag("Enemy"))
-        {
-            marioCtrl.ChangeToNormal();
+            else if (collision.transform.CompareTag("Enemy"))
+            {
+                switch (marioCtrl.CurType)
+                {
+                    case MarioCtrl.MarioType.NORMAL:
+                        marioCtrl.IsDead = true;
+                        break;
+                    case MarioCtrl.MarioType.GIANT:
+                        marioCtrl.ChangeToNormal();
+                        break;
+
+                    case MarioCtrl.MarioType.FLOWER:
+                        marioCtrl.ChangeToNormal();
+                        break;
+                }
+            }
         }
     }
 }
