@@ -5,16 +5,23 @@ public class MarioCtrl : MonoBehaviour
     private float _walkForce = 7.5f;
     private float _runForce = 15f;
     private float _jumpForce = 2f;
+    private float _stepForce = 0.5f;
     private float _maxWalkSpeed = 3f;
     private float _maxRunSpeed = 5f;
     private float _maxJumpSpeed = 6f;
     private bool _isRight = true;
     private bool _isRun = true;
     private bool _canMove = true;
+    public bool CanMove
+    {
+        get { return _canMove; }
+        set { _canMove = value; }
+    }
     private bool _isInvincible = false;
     public bool IsInvincible
     {
         get { return _isInvincible; }
+        set { _isInvincible = value; }
     }
     private bool _isDead = false;
     public bool IsDead
@@ -30,6 +37,12 @@ public class MarioCtrl : MonoBehaviour
         set { _isGrounded = value; }
     }
     private bool _isJump = false;
+    private bool _isStepped = false;
+    public bool IsStepped
+    {
+        get { return _isStepped; }
+        set { _isStepped = value; }
+    }
     public bool isClear;
 
     public enum MarioType
@@ -50,13 +63,13 @@ public class MarioCtrl : MonoBehaviour
     private float v;
 
     private Rigidbody2D marioRigidbody;
-    private Animator marioAnim;
+    private MarioAnim marioAnim;
     private SpriteRenderer spriteRenderer;
 
     private void Awake()
     {
         marioRigidbody = GetComponent<Rigidbody2D>();
-        marioAnim = GetComponentInChildren<Animator>();
+        marioAnim = GetComponentInChildren<MarioAnim>();
         spriteRenderer = GetComponentInChildren<SpriteRenderer>();
         _curType = MarioType.NORMAL;
     }
@@ -75,53 +88,46 @@ public class MarioCtrl : MonoBehaviour
         transform.localScale = theScale;
     }
 
-    public void Invincible()
-    {
-        spriteRenderer.color = new Color(0, 0, 0, 0);
-    }
-
-    public void InivincibleFinished()
-    {
-        if (_isInvincible)
-        {
-            _isInvincible = false;
-        }
-    }
-
-    public void ChangeToGiant()
-    {
-        _canMove = false;
-        _isInvincible = true;
-        marioAnim.Play("Base Layer.Giant Mario.Change_to_Giant");
-    }
-
-    public void ChangeToFlower()
-    {
-        marioAnim.Play("Base Layer.Flower Mario.Change_to_Flower");
-        marioAnim.SetTrigger("Flower");
-        _curType = MarioType.FLOWER;
-    }
-
     public void ChangeToNormal()
     {
         _canMove = false;
         _isInvincible = true;
-        marioAnim.Play("Base Layer.Normal Mario.Change_to_Normal");
     }
 
     public void FinishedNormal()
     {
         _canMove = true;
-        marioAnim.SetTrigger("Shrink");
         _curType = MarioType.NORMAL;
+    }
+
+    public void ChangeToGiant()
+    {
+        if (_curType != MarioType.NORMAL || _isDead)
+        {
+            return;
+        }
+
+        _canMove = false;
+        _isInvincible = true;
+
+        marioAnim.PlayChangeToGiant();
     }
 
     public void FinishedGiant()
     {
         _canMove = true;
         _isInvincible = false;
-        marioAnim.SetTrigger("Grow");
         _curType = MarioType.GIANT;
+    }
+
+    public void ChangeToFlower()
+    {
+        if (_curType != MarioType.GIANT || _isDead)
+        {
+            return;
+        }
+
+        _curType = MarioType.FLOWER;
     }
 
     // Update is called once per frame
@@ -132,10 +138,12 @@ public class MarioCtrl : MonoBehaviour
             h = Input.GetAxisRaw("Horizontal");
             v = Input.GetAxisRaw("Vertical");
 
+            marioAnim.SetMove(Mathf.Abs(h));
+
             if (_isGrounded && Input.GetButton("Jump"))
             {
                 _isJump = true;
-                marioAnim.SetTrigger("Jump");
+                marioAnim.SetAnimTrigger("Jump");
             }
 
             else if (!_isGrounded && Input.GetButtonUp("Jump"))
@@ -146,27 +154,27 @@ public class MarioCtrl : MonoBehaviour
             if ((marioRigidbody.linearVelocity.x > 0 && h < 0) ||
                 (marioRigidbody.linearVelocity.x < 0 && h > 0))
             {
-                marioAnim.SetBool("Conversion", true);
+                marioAnim.SetAnimBoolen("Conversion", true);
             }
 
             else
             {
-                marioAnim.SetBool("Conversion", false);
+                marioAnim.SetAnimBoolen("Conversion", false);
             }
 
-            marioAnim.SetBool("Grounded", _isGrounded);
+            marioAnim.SetAnimBoolen("Grounded", _isGrounded);
 
             _isRun = (h != 0 && (Input.GetKey(KeyCode.RightControl) || Input.GetKey(KeyCode.LeftControl)));
         }
 
         else if (_isDead)
         {
-            marioAnim.Play("Base Layer.Normal Mario.Death");
+            marioAnim.AnimPlay("Base Layer.Normal Mario.Death");
         }
 
         if (isClear)
         {
-            marioAnim.Play("Normal_Clear");
+            marioAnim.AnimPlay("Normal_Clear");
         }
     }
 
@@ -222,7 +230,12 @@ public class MarioCtrl : MonoBehaviour
             marioRigidbody.linearVelocity = new Vector2(Mathf.Clamp(marioRigidbody.linearVelocity.x, -_maxWalkSpeed, _maxWalkSpeed),
                                                    marioRigidbody.linearVelocity.y);
         }
-        marioAnim.SetFloat("Velocity.x", Mathf.Abs(h));
+
+        if (_isStepped)
+        {
+            marioRigidbody.AddForce(Vector2.up * _stepForce, ForceMode2D.Impulse);
+            _isStepped = false;
+        }
 
         //Debug.Log(marioRigidbody.linearVelocity.x);
     }

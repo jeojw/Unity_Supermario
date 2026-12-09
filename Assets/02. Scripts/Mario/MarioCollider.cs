@@ -9,7 +9,7 @@ public class MarioCollider : MonoBehaviour
 
     private Collider2D bodyCollider;
     private MarioCtrl marioCtrl;
-    private Animator marioAnim;
+    private MarioAnim marioAnim;
 
     private void Awake()
     {
@@ -32,6 +32,7 @@ public class MarioCollider : MonoBehaviour
         bodyCollider = GetComponent<Collider2D>();
 
         marioCtrl = GetComponent<MarioCtrl>();
+        marioAnim = GetComponentInChildren<MarioAnim>();
     }
 
     private void OnCollisionEnter2D(Collision2D collision)
@@ -49,6 +50,32 @@ public class MarioCollider : MonoBehaviour
                 !sideColliders.Contains(collision.otherCollider))
             {
                 marioCtrl.IsGrounded = true;
+            }
+        }
+
+        if (collision.transform.CompareTag("Enemy"))
+        {
+            if (collision.otherCollider == stepCollider)
+            {
+                Debug.Log("Col!!!");
+                marioCtrl.IsStepped = true;
+            }
+            else
+            {
+                switch (marioCtrl.CurType)
+                {
+                case MarioCtrl.MarioType.NORMAL:
+                    marioCtrl.IsDead = true;
+                    break;
+
+                case MarioCtrl.MarioType.GIANT:
+                    marioAnim.PlayChangeToNormal();
+                    break;
+
+                case MarioCtrl.MarioType.FLOWER:
+                    marioAnim.PlayChangeToNormal();
+                    break;
+                }
             }
         }
 
@@ -90,34 +117,17 @@ public class MarioCollider : MonoBehaviour
 
         if (collision.transform.CompareTag("Mushroom"))
         {
-            marioCtrl.ChangeToGiant();
+            marioAnim.PlayChangeToGiant();
         }
 
         else if (collision.transform.CompareTag("Flower"))
         {
-            marioCtrl.ChangeToFlower();
+            marioAnim.PlayChangeToFlower();
         }
 
         else if (collision.transform.CompareTag("Star"))
         {
 
-        }
-
-        else if (collision.transform.CompareTag("Enemy"))
-        {
-            switch (marioCtrl.CurType)
-            {
-                case MarioCtrl.MarioType.NORMAL:
-                    marioCtrl.IsDead = true;
-                    break;
-                case MarioCtrl.MarioType.GIANT:
-                    marioCtrl.ChangeToNormal();
-                    break;
-
-                case MarioCtrl.MarioType.FLOWER:
-                    marioCtrl.ChangeToNormal();
-                    break;
-            }
         }
     }
 }
