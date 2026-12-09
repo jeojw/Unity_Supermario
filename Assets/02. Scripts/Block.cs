@@ -4,6 +4,7 @@ using UnityEngine;
 public class Block : MonoBehaviour
 {
     private Animator blockAnim;
+
     private void Awake()
     {
         blockAnim = GetComponent<Animator>();
@@ -12,7 +13,7 @@ public class Block : MonoBehaviour
     {
         if (collision.collider.CompareTag("HeadCollider"))
         {
-            transform.Translate(new Vector3(0, 0.1f, 0));
+            
         }
     }
 }

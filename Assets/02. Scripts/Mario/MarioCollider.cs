@@ -7,6 +7,7 @@ public class MarioCollider : MonoBehaviour
     private Collider2D stepCollider;
     private List<Collider2D> sideColliders = new();
     private MarioCtrl marioCtrl;
+    private Animator marioAnim;
 
     private void Awake()
     {
@@ -32,7 +33,9 @@ public class MarioCollider : MonoBehaviour
 
     private void OnCollisionEnter2D(Collision2D collision)
     {
-        if (collision.transform.CompareTag("Ground"))
+        if (collision.transform.CompareTag("Ground") ||
+            collision.transform.CompareTag("Brick") ||
+            collision.transform.CompareTag("RandomBox"))
         {
             if (collision.otherCollider == stepCollider &&
                 !sideColliders.Contains(collision.otherCollider))
@@ -41,9 +44,20 @@ public class MarioCollider : MonoBehaviour
             }
         }
 
-        if (collision.transform.CompareTag("Ground") && collision.otherCollider == headCollider)
+        if (collision.otherCollider == headCollider)
         {
+            if (collision.transform.CompareTag("Ground"))
+            {
 
+            }
+            else if (collision.transform.CompareTag("RandomBox"))
+            {
+
+            }
+            else if (collision.transform.CompareTag("Brick"))
+            {
+
+            }
         }
     }
 
@@ -57,9 +71,24 @@ public class MarioCollider : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
-        //if (collision.transform.CompareTag("Enemy"))
-        //{
+        if (collision.transform.CompareTag("Mushroom"))
+        {
+            marioCtrl.ChangeToGiant();
+        }
 
-        //}
+        else if (collision.transform.CompareTag("Flower"))
+        {
+            marioCtrl.ChangeToFlower();
+        }
+
+        else if (collision.transform.CompareTag("Star"))
+        {
+
+        }
+
+        else if (collision.transform.CompareTag("Enemy"))
+        {
+            marioCtrl.ChangeToNormal();
+        }
     }
 }

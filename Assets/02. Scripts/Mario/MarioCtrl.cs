@@ -20,6 +20,20 @@ public class MarioCtrl : MonoBehaviour
     private bool _isJump = false;
     public bool isClear;
 
+    public enum MarioType
+    {
+        NORMAL,
+        GIANT,
+        FLOWER
+    };
+
+    private MarioType _curType;
+    public MarioType CurType
+    {
+        get { return _curType; }
+        set { _curType = value; }
+    }
+
     private float h;
     private float v;
 
@@ -30,6 +44,7 @@ public class MarioCtrl : MonoBehaviour
     {
         marioRigidbody = GetComponent<Rigidbody2D>();
         marioAnim = GetComponent<Animator>();
+        _curType = MarioType.NORMAL;
     }
     //// Start is called once before the first execution of Update after the MonoBehaviour is created
     //void Start()
@@ -45,6 +60,25 @@ public class MarioCtrl : MonoBehaviour
         theScale.x *= -1;
         transform.localScale = theScale;
     }
+
+    public void ChangeToGiant()
+    {
+        marioAnim.SetTrigger("Grow");
+        _curType = MarioType.GIANT;
+    }
+
+    public void ChangeToFlower()
+    {
+        marioAnim.SetTrigger("Flower");
+        _curType = MarioType.FLOWER;
+    }
+
+    public void ChangeToNormal()
+    {
+        marioAnim.SetTrigger("Shrink");
+        _curType = MarioType.NORMAL;
+    }
+
     // Update is called once per frame
     void Update()
     {
