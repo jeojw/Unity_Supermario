@@ -10,7 +10,8 @@ GameObject:
   m_Component:
   - component: {fileID: 33829009047446674}
   - component: {fileID: 6990546692639900659}
-  - component: {fileID: 215133991434660427}
+  - component: {fileID: -75821527464321424}
+  - component: {fileID: 2845714601372195923}
   m_Layer: 0
   m_Name: Star
   m_TagString: Star
@@ -80,7 +81,34 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 0.16, y: 0.16}
   m_EdgeRadius: 0
---- !u!114 &215133991434660427
+--- !u!50 &-75821527464321424
+Rigidbody2D:
+  serializedVersion: 5
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1723745934270390819}
+  m_BodyType: 0
+  m_Simulated: 1
+  m_UseFullKinematicContacts: 0
+  m_UseAutoMass: 0
+  m_Mass: 1
+  m_LinearDamping: 0
+  m_AngularDamping: 0.05
+  m_GravityScale: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_Interpolate: 0
+  m_SleepingMode: 1
+  m_CollisionDetection: 0
+  m_Constraints: 0
+--- !u!114 &2845714601372195923
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -89,9 +117,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 1723745934270390819}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 73521fe1418cf824582ead745f51514b, type: 3}
+  m_Script: {fileID: 11500000, guid: 51515f637f6e1cd4883ebcb82492b261, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Item
+  m_EditorClassIdentifier: Assembly-CSharp::Star
 --- !u!1 &8733700099042535773
 GameObject:
   m_ObjectHideFlags: 0

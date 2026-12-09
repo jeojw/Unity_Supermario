@@ -57,5 +57,8 @@ TagManager:
   - name: Foreground
     uniqueID: 3930508711
     locked: 0
+  - name: Player
+    uniqueID: 3162708015
+    locked: 0
   m_RenderingLayers:
   - Default

@@ -56,8 +56,8 @@ public class MarioCtrl : MonoBehaviour
     private void Awake()
     {
         marioRigidbody = GetComponent<Rigidbody2D>();
-        marioAnim = GetComponent<Animator>();
-        spriteRenderer = GetComponent<SpriteRenderer>();
+        marioAnim = GetComponentInChildren<Animator>();
+        spriteRenderer = GetComponentInChildren<SpriteRenderer>();
         _curType = MarioType.NORMAL;
     }
     //// Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -174,13 +174,11 @@ public class MarioCtrl : MonoBehaviour
     {
         if (!_canMove || _isDead)
         {
-            marioRigidbody.mass = 0f;
             marioRigidbody.linearVelocity = Vector2.zero;
 
             if (_isDead && !_playDeathAnim)
             {
                 marioRigidbody.mass = 1f;
-                marioRigidbody.AddForce(Vector2.up * 40f, ForceMode2D.Impulse);
                 _playDeathAnim = true;
             }
         }
