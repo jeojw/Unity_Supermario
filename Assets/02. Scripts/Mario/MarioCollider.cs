@@ -3,6 +3,8 @@ using UnityEngine;
 
 public class MarioCollider : MonoBehaviour
 {
+    private bool _stepDetected = false;
+    private bool _hitDetected = false;
     private Collider2D headCollider;
     private Collider2D stepCollider;
     private List<Collider2D> sideColliders = new();
@@ -57,25 +59,11 @@ public class MarioCollider : MonoBehaviour
         {
             if (collision.otherCollider == stepCollider)
             {
-                Debug.Log("Col!!!");
-                marioCtrl.IsStepped = true;
+                _stepDetected = true;
             }
             else
             {
-                switch (marioCtrl.CurType)
-                {
-                case MarioCtrl.MarioType.NORMAL:
-                    marioCtrl.IsDead = true;
-                    break;
-
-                case MarioCtrl.MarioType.GIANT:
-                    marioAnim.PlayChangeToNormal();
-                    break;
-
-                case MarioCtrl.MarioType.FLOWER:
-                    marioAnim.PlayChangeToNormal();
-                    break;
-                }
+                _hitDetected = true;
             }
         }
 
@@ -128,6 +116,47 @@ public class MarioCollider : MonoBehaviour
         else if (collision.transform.CompareTag("Star"))
         {
 
+        }
+    }
+
+    private void FixedUpdate()
+    {
+        if (marioCtrl.IsDead)
+        {
+            headCollider.enabled = false;
+            stepCollider.enabled = false;
+            foreach (Collider2D col in sideColliders)
+            {
+                col.enabled = false;
+            }
+            bodyCollider.enabled = false;
+        }
+        else
+        {
+            if (_stepDetected)
+            {
+                marioCtrl.IsStepped = true;
+            }
+            else if (_hitDetected)
+            {
+                switch (marioCtrl.CurType)
+                {
+                    case MarioCtrl.MarioType.NORMAL:
+                        marioCtrl.IsDead = true;
+                        break;
+
+                    case MarioCtrl.MarioType.GIANT:
+                        marioAnim.PlayChangeToNormal();
+                        break;
+
+                    case MarioCtrl.MarioType.FLOWER:
+                        marioAnim.PlayChangeToNormal();
+                        break;
+                }
+            }
+
+            _stepDetected = false;
+            _hitDetected = false;
         }
     }
 }

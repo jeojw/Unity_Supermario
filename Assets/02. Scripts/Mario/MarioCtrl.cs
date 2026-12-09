@@ -5,7 +5,7 @@ public class MarioCtrl : MonoBehaviour
     private float _walkForce = 7.5f;
     private float _runForce = 15f;
     private float _jumpForce = 2f;
-    private float _stepForce = 0.5f;
+    private float _stepForce = 3f;
     private float _maxWalkSpeed = 3f;
     private float _maxRunSpeed = 5f;
     private float _maxJumpSpeed = 6f;
