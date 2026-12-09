@@ -36,6 +36,11 @@ public class MarioCollider : MonoBehaviour
 
     private void OnCollisionEnter2D(Collision2D collision)
     {
+        if (marioCtrl.IsDead)
+        {
+            return;
+        }
+
         if (collision.transform.CompareTag("Ground") ||
             collision.transform.CompareTag("Brick") ||
             collision.transform.CompareTag("RandomBox"))
@@ -66,6 +71,10 @@ public class MarioCollider : MonoBehaviour
 
     private void OnCollisionExit2D(Collision2D collision)
     {
+        if (marioCtrl.IsDead)
+        {
+            return;
+        }
         if (collision.transform.CompareTag("Ground") && collision.otherCollider == stepCollider)
         {
             marioCtrl.IsGrounded = false;
@@ -74,38 +83,40 @@ public class MarioCollider : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
-        if (!marioCtrl.IsInvincible)
+        if (marioCtrl.IsInvincible || marioCtrl.IsDead)
         {
-            if (collision.transform.CompareTag("Mushroom"))
+            return;            
+        }
+
+        if (collision.transform.CompareTag("Mushroom"))
+        {
+            marioCtrl.ChangeToGiant();
+        }
+
+        else if (collision.transform.CompareTag("Flower"))
+        {
+            marioCtrl.ChangeToFlower();
+        }
+
+        else if (collision.transform.CompareTag("Star"))
+        {
+
+        }
+
+        else if (collision.transform.CompareTag("Enemy"))
+        {
+            switch (marioCtrl.CurType)
             {
-                marioCtrl.ChangeToGiant();
-            }
+                case MarioCtrl.MarioType.NORMAL:
+                    marioCtrl.IsDead = true;
+                    break;
+                case MarioCtrl.MarioType.GIANT:
+                    marioCtrl.ChangeToNormal();
+                    break;
 
-            else if (collision.transform.CompareTag("Flower"))
-            {
-                marioCtrl.ChangeToFlower();
-            }
-
-            else if (collision.transform.CompareTag("Star"))
-            {
-
-            }
-
-            else if (collision.transform.CompareTag("Enemy"))
-            {
-                switch (marioCtrl.CurType)
-                {
-                    case MarioCtrl.MarioType.NORMAL:
-                        marioCtrl.IsDead = true;
-                        break;
-                    case MarioCtrl.MarioType.GIANT:
-                        marioCtrl.ChangeToNormal();
-                        break;
-
-                    case MarioCtrl.MarioType.FLOWER:
-                        marioCtrl.ChangeToNormal();
-                        break;
-                }
+                case MarioCtrl.MarioType.FLOWER:
+                    marioCtrl.ChangeToNormal();
+                    break;
             }
         }
     }

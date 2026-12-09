@@ -498,11 +498,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6137844977904124526, guid: 721febae1cd71bd46a0d05007132a3ee, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0.6503545
+      value: 0.04
       objectReference: {fileID: 0}
     - target: {fileID: 6137844977904124526, guid: 721febae1cd71bd46a0d05007132a3ee, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -2.1314418
+      value: 0.75
       objectReference: {fileID: 0}
     - target: {fileID: 6137844977904124526, guid: 721febae1cd71bd46a0d05007132a3ee, type: 3}
       propertyPath: m_LocalPosition.z
@@ -549,14 +549,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 2320797374139053668, guid: d75a2de2511d5d0448468b98766e047a, type: 3}
-      propertyPath: m_Size.x
-      value: 0.008888237
-      objectReference: {fileID: 0}
-    - target: {fileID: 2320797374139053668, guid: d75a2de2511d5d0448468b98766e047a, type: 3}
-      propertyPath: m_Offset.x
-      value: -0.06040467
-      objectReference: {fileID: 0}
     - target: {fileID: 2788078202825920774, guid: d75a2de2511d5d0448468b98766e047a, type: 3}
       propertyPath: m_LocalPosition.x
       value: -1.482
@@ -601,17 +593,7 @@ PrefabInstance:
       propertyPath: m_Name
       value: Mario
       objectReference: {fileID: 0}
-    - target: {fileID: 5774522922138841944, guid: d75a2de2511d5d0448468b98766e047a, type: 3}
-      propertyPath: m_Size.x
-      value: 0.00861603
-      objectReference: {fileID: 0}
-    - target: {fileID: 5774522922138841944, guid: d75a2de2511d5d0448468b98766e047a, type: 3}
-      propertyPath: m_Offset.x
-      value: 0.060268566
-      objectReference: {fileID: 0}
-    m_RemovedComponents:
-    - {fileID: 7182364980913562309, guid: d75a2de2511d5d0448468b98766e047a, type: 3}
-    - {fileID: 1909963504841928261, guid: d75a2de2511d5d0448468b98766e047a, type: 3}
+    m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []

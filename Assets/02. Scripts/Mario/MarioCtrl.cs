@@ -22,6 +22,7 @@ public class MarioCtrl : MonoBehaviour
         get { return _isDead; }
         set { _isDead = value; }
     }
+    private bool _playDeathAnim = false;
     private bool _isGrounded = true;
     public bool IsGrounded
     {
@@ -171,18 +172,30 @@ public class MarioCtrl : MonoBehaviour
 
     private void FixedUpdate()
     {
-        if (!_canMove)
+        if (!_canMove || _isDead)
         {
+            marioRigidbody.mass = 0f;
             marioRigidbody.linearVelocity = Vector2.zero;
+
+            if (_isDead && !_playDeathAnim)
+            {
+                marioRigidbody.mass = 1f;
+                marioRigidbody.AddForce(Vector2.up * 40f, ForceMode2D.Impulse);
+                _playDeathAnim = true;
+            }
+        }
+        else
+        {
+            marioRigidbody.mass = 1f;
         }
 
         if (h > 0)
         {
-            marioRigidbody.AddForce(new Vector2(_isRun ? _runForce : _walkForce, 0));
+            marioRigidbody.AddForce(_isRun ? Vector2.right * _runForce : Vector2.right * _walkForce);
         }
         else if (h < 0)
         {
-            marioRigidbody.AddForce(new Vector2(_isRun ? -_runForce : -_walkForce, 0));
+            marioRigidbody.AddForce(_isRun ? -Vector2.right * _runForce : -Vector2.right * _walkForce);
         }
 
         if ((h > 0 && !_isRight ) ||
@@ -193,7 +206,7 @@ public class MarioCtrl : MonoBehaviour
 
         if (_isJump)
         {
-            marioRigidbody.AddForce(new Vector2(0, _jumpForce), ForceMode2D.Impulse);
+            marioRigidbody.AddForce(Vector2.up * _jumpForce, ForceMode2D.Impulse);
         }
 
         if (marioRigidbody.linearVelocity.y >= _maxJumpSpeed)

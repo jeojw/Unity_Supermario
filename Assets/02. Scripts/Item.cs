@@ -13,7 +13,7 @@ public class Item : MonoBehaviour
 
     private void Awake()
     {
-        itemAnim = GetComponent<Animator>();
+        itemAnim = GetComponentInChildren<Animator>();
         itemCollider = GetComponent<BoxCollider2D>();
         //itemCollider.enabled = false;
     }
@@ -27,18 +27,6 @@ public class Item : MonoBehaviour
 
     public void InitFinished()
     {
-        if (this.transform.CompareTag("Mushroom"))
-        {
-            itemAnim.SetTrigger("Mushroom_Inited");
-        }
-        else if (this.transform.CompareTag("Flower"))
-        {
-            itemAnim.SetTrigger("Flower_Inited");
-        }
-        else if (this.transform.CompareTag("Star"))
-        {
-            itemAnim.transform.CompareTag("Star_Inited");
-        }
         itemCollider.enabled = true;
     }
 
