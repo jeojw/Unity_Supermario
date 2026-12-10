@@ -1,17 +1,14 @@
 using Unity.VisualScripting;
 using UnityEngine;
 
-public class Block : MonoBehaviour
+public abstract class Block : MonoBehaviour
 {
-    private Animator blockAnim;
-    private BoxCollider2D blockCol;
+    protected Animator blockAnim;
+    protected Collider2D blockCol;
 
-    private void Awake()
+    protected virtual void Awake()
     {
-        if (!this.CompareTag("Stair"))
-        {
-            blockAnim = GetComponentInChildren<Animator>();
-        }
+        blockAnim = GetComponentInChildren<Animator>();
         blockCol = GetComponent<BoxCollider2D>();
     }
 
@@ -19,16 +16,9 @@ public class Block : MonoBehaviour
     {
         if (collision.collider.CompareTag("HeadCollider"))
         {
-            if (this.CompareTag("Brick"))
-            {
-                blockAnim.SetTrigger("Brick_Collision");
-            }
-            else if (this.CompareTag("RandomBox"))
-            {
-                blockAnim.SetTrigger("RandomBox_Collision");
-            }
+            OnHit();
         }
     }
 
-    
+    protected abstract void OnHit();
 }

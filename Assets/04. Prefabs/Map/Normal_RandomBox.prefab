@@ -79,9 +79,9 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingLayerID: -364458585
+  m_SortingLayer: 2
+  m_SortingOrder: 1
   m_MaskInteraction: 0
   m_Sprite: {fileID: 6767831021265071056, guid: 1392e17ea868c554eba03d02aae09e43, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -137,7 +137,7 @@ GameObject:
   m_Component:
   - component: {fileID: 7355285920007847923}
   - component: {fileID: 5915199629945470831}
-  - component: {fileID: 4915109441470566175}
+  - component: {fileID: 3674604321297008756}
   m_Layer: 0
   m_Name: Normal_RandomBox
   m_TagString: RandomBox
@@ -207,7 +207,7 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 0.16, y: 0.16}
   m_EdgeRadius: 0
---- !u!114 &4915109441470566175
+--- !u!114 &3674604321297008756
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -216,6 +216,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 6632470583540608033}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 49daba1c527a37c41a33e9d30f850af9, type: 3}
+  m_Script: {fileID: 11500000, guid: 41ada89ff58e1b04ab1adfeb3c939e2e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Block
+  m_EditorClassIdentifier: Assembly-CSharp::RandomBox
+  itemPrefab: {fileID: 4032663788910416831, guid: 721febae1cd71bd46a0d05007132a3ee, type: 3}

@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 33829009047446674}
   - component: {fileID: 6990546692639900659}
   - component: {fileID: -75821527464321424}
-  - component: {fileID: 2845714601372195923}
+  - component: {fileID: 6384559058505096158}
   m_Layer: 8
   m_Name: Star
   m_TagString: Star
@@ -45,7 +45,7 @@ BoxCollider2D:
   m_Enabled: 1
   serializedVersion: 3
   m_Density: 1
-  m_Material: {fileID: 0}
+  m_Material: {fileID: 6200000, guid: f6fdea1fc3de7e249a368aeb1ba8c4c3, type: 2}
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0
@@ -108,7 +108,7 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 0
---- !u!114 &2845714601372195923
+--- !u!114 &6384559058505096158
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}

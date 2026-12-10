@@ -3,10 +3,18 @@ using UnityEngine;
 public class Mushroom : Item
 {
     Rigidbody2D mushroomRb;
-    private void Awake()
+    protected override void Awake()
     {
+        base.Awake();
+
         mushroomRb = GetComponentInChildren<Rigidbody2D>();
     }
+
+    protected override void SpawnItem()
+    {
+        itemAnim.SetTrigger("Mushroom");
+    }
+
     private void FixedUpdate()
     {
         
