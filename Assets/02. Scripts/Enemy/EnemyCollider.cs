@@ -1,10 +1,20 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 public class EnemyCollider : MonoBehaviour
 {
+    private Collider2D enemyCol;
+    private List<Collider2D> sideCols = new();
     private Enemy enemy;
+
     private void Awake()
     {
+        enemyCol = GetComponent<Collider2D>();
+        Collider2D[] colliders = GetComponentsInChildren<Collider2D>();
+        foreach (Collider2D col in colliders)
+        {
+            sideCols.Add(col);
+        }
         enemy = GetComponent<Enemy>();
     }
 
@@ -12,7 +22,34 @@ public class EnemyCollider : MonoBehaviour
     {
         if (collision.collider.CompareTag("StepCollider"))
         {
+            enemy.Stepped = true;
             enemy.IsDead = true;
+            enemyCol.enabled = false;
+            foreach (Collider2D col in sideCols)
+            {
+                col.enabled = false;
+            }
+        }
+        else if (collision.collider.CompareTag("Fireball"))
+        {
+            enemy.Collisioned = true;
+            enemy.IsDead = true;
+            enemyCol.enabled = false;
+            foreach (Collider2D col in sideCols)
+            {
+                col.enabled = false;
+            }
+        }
+    }
+
+    private void OnTriggerEnter2D(Collider2D collision)
+    {
+        if (collision.transform.CompareTag("Ground") ||
+            collision.transform.CompareTag("Stair") ||
+            collision.transform.CompareTag("Brick") ||
+            collision.transform.CompareTag("RandomBox"))
+        {
+            enemy.IsRight = !enemy.IsRight;
         }
     }
 }

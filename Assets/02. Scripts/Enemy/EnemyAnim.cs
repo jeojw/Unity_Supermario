@@ -2,23 +2,33 @@ using UnityEngine;
 
 public class EnemyAnim : MonoBehaviour
 {
-    private Animator enmeyAnim;
+    private Animator enemyAnim;
     private void Awake()
     {
-        enmeyAnim = GetComponent<Animator>();
+        enemyAnim = GetComponent<Animator>();
     }
 
     void Start()
     {
         if (this.CompareTag("Goomba"))
         {
-            enmeyAnim.SetTrigger("Goomba");
+            enemyAnim.SetTrigger("Goomba");
         }
+    }
+
+    public void SetMove(float velocity)
+    {
+        enemyAnim.SetFloat("Velocity.x", Mathf.Abs(velocity));
     }
 
     public void PlayDeathAnimStepped()
     {
-        enmeyAnim.Play("Base Layer.Goomba.Goomba_Death_Stepped");
+        enemyAnim.Play("Base Layer.Goomba.Goomba_Death_Stepped");
+    }
+
+    public void PlayDeathAnimCollisioned()
+    {
+        enemyAnim.Play("Base Layer.Goomba.Goomba_Death_Collision");
     }
 
     public void FinishedDeath()

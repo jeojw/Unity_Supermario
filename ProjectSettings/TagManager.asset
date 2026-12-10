@@ -16,9 +16,10 @@ TagManager:
   - Enemy
   - Goomba
   - Fireball
-  - Stair
   - Flag
   - ShootPos
+  - KillArea
+  - Stair
   layers:
   - Default
   - TransparentFX
@@ -29,7 +30,7 @@ TagManager:
   - Player
   - Fireball
   - Item
-  - 
+  - Enemy
   - 
   - 
   - 
@@ -61,6 +62,9 @@ TagManager:
     locked: 0
   - name: Foreground
     uniqueID: 3930508711
+    locked: 0
+  - name: Enemy
+    uniqueID: 1617664597
     locked: 0
   - name: Player
     uniqueID: 3162708015

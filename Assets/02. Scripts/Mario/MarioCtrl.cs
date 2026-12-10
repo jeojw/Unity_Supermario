@@ -190,10 +190,11 @@ public class MarioCtrl : MonoBehaviour
 
             if (_curType == MarioType.FLOWER)
             {
-                if (Input.GetKeyDown(KeyCode.X) && _canAttack && !_isCrouch)
+                if (Input.GetKeyDown(KeyCode.X) && !_isCrouch)
                 {
                     marioAnim.PlayAttack();
-                    Instantiate(fireball, shootTransform.position, Quaternion.identity);
+                    GameObject ball = Instantiate(fireball, shootTransform.position, Quaternion.identity);
+                    ball.GetComponent<Fireball>().IsRight = _isRight;
                     _canAttack = false;
                     _startFireCooldown = Time.deltaTime;
                 }                

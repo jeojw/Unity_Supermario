@@ -1,10 +1,18 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 public class Fireball : MonoBehaviour
 {
     private bool _isCollision = false;
     private float _shootSpeed = 3f;
+
+    private bool _isRight = true;
+    public bool IsRight
+    {
+        set { _isRight = value; }
+    }
     private Collider2D fireballCol;
+    private List<Collider2D> sideCols = new();
     private Rigidbody2D fireballRb;
     private FireballAnim fireballAnim;
     private MarioCtrl marioCtrl;
@@ -12,6 +20,11 @@ public class Fireball : MonoBehaviour
     private void Awake()
     {
         fireballCol = GetComponent<Collider2D>();
+        Collider2D[] colliders = GetComponentsInChildren<Collider2D>();
+        foreach (Collider2D col in colliders)
+        {
+            sideCols.Add(col);
+        }
         fireballRb = GetComponent<Rigidbody2D>();
         fireballAnim = GetComponentInChildren<FireballAnim>();
         marioCtrl = GameObject.FindWithTag("Player").GetComponent<MarioCtrl>();
@@ -31,15 +44,33 @@ public class Fireball : MonoBehaviour
         }
     }
 
+    private void OnTriggerEnter2D(Collider2D collision)
+    {
+        if (collision.transform.CompareTag("Ground") ||
+            collision.transform.CompareTag("Stair") ||
+            collision.transform.CompareTag("Brick") ||
+            collision.transform.CompareTag("RandomBox"))
+        {
+            _isCollision = true;
+            fireballAnim.PlayFireballBomb();
+        }
+    }
+
     private void FixedUpdate()
     {
         if (!_isCollision)
         {
-            fireballRb.linearVelocity = new Vector2(marioCtrl.IsRight ? _shootSpeed : -_shootSpeed, fireballRb.linearVelocity.y);
+            fireballRb.linearVelocity = new Vector2(_isRight ? _shootSpeed : -_shootSpeed, fireballRb.linearVelocity.y);
         }
         else
         {
             fireballRb.linearVelocity = Vector2.zero;
+            fireballRb.bodyType = RigidbodyType2D.Kinematic;
+            fireballCol.enabled = false;
+            foreach (Collider2D col in sideCols)
+            {
+                col.enabled = false;
+            }
         }
     }
 }
