@@ -1,9 +1,11 @@
+using System;
 using UnityEngine;
 
 public class ItemAnim : MonoBehaviour
 {
     private Animator itemAnim;
     private Item item;
+
     private void Awake()
     {
         itemAnim = GetComponent<Animator>();

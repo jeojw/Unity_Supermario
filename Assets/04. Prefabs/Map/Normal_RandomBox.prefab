@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 5168015835426644856}
   m_Layer: 0
   m_Name: VisualRandomBox
-  m_TagString: RandomBox
+  m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0

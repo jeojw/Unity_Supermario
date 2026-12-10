@@ -1,17 +1,19 @@
+using System;
 using UnityEngine;
 
 public class BlockAnim : MonoBehaviour
 {
     private Animator blockAnim;
+    public event Action OnSpawnItem;
     private void Awake()
     {
         blockAnim = GetComponent<Animator>();
 
-        if (this.CompareTag("Brick"))
+        if (GetComponentInParent<Brick>() != null)
         {
             blockAnim.SetTrigger("Brick");
         }
-        else if (this.CompareTag("RandomBox"))
+        else if (GetComponentInParent<RandomBox>() != null)
         {
             blockAnim.SetTrigger("RandomBox");
         }
@@ -28,5 +30,12 @@ public class BlockAnim : MonoBehaviour
         {
             blockAnim.SetTrigger("RandomBox_Collision_Finished");
         }
+    }
+
+    public void SpawnItemEvent()
+    {
+        Debug.Log("SpawnItemEvent 호출");
+
+        OnSpawnItem?.Invoke();
     }
 }
