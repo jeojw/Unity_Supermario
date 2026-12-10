@@ -59,9 +59,9 @@ public class Enemy : MonoBehaviour
 
     private void FixedUpdate()
     {
-        if (!_isDead)
-        {
-            enemyRb.linearVelocity = new Vector2(_isRight ? _walkSpeed : -_walkSpeed, enemyRb.linearVelocity.y);
-        }
+        //if (!_isDead)
+        //{
+        //    enemyRb.linearVelocity = new Vector2(_isRight ? _walkSpeed : -_walkSpeed, enemyRb.linearVelocity.y);
+        //}
     }
 }

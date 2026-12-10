@@ -31,7 +31,7 @@ public abstract class Item : MonoBehaviour
         itemCollider.enabled = true;
     }
 
-    void Update()
+    protected void Update()
     {
         if (_isSpawn)
         {

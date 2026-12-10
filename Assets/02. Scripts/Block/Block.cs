@@ -8,7 +8,7 @@ public abstract class Block : MonoBehaviour
 
     protected virtual void Awake()
     {
-        blockAnim = GetComponentInChildren<Animator>();
+        blockAnim = GetComponent<Animator>();
         blockCol = GetComponent<BoxCollider2D>();
     }
 

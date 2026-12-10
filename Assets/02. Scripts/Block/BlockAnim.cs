@@ -22,11 +22,11 @@ public class BlockAnim : MonoBehaviour
 
     public void FinishedCollision()
     {
-        if (this.CompareTag("Brick"))
+        if (GetComponentInParent<Brick>() != null)
         {
             blockAnim.SetTrigger("Brick_Collision_Finished");
         }
-        else if (this.CompareTag("RandomBox"))
+        else if (GetComponentInParent<RandomBox>() != null)
         {
             blockAnim.SetTrigger("RandomBox_Collision_Finished");
         }
@@ -34,8 +34,6 @@ public class BlockAnim : MonoBehaviour
 
     public void SpawnItemEvent()
     {
-        Debug.Log("SpawnItemEvent 호출");
-
         OnSpawnItem?.Invoke();
     }
 }

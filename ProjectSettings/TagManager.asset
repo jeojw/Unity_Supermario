@@ -22,6 +22,7 @@ TagManager:
   - LeftSideCollider
   - RightSideCollider
   - Pipe
+  - BottomCollider
   layers:
   - Default
   - TransparentFX

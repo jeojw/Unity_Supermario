@@ -5,6 +5,7 @@ public class EnemyCollider : MonoBehaviour
 {
     private Collider2D enemyCol;
     private List<Collider2D> sideCols = new();
+    private Collider2D bottomCol;
     private Enemy enemy;
 
     private void Awake()
@@ -15,42 +16,68 @@ public class EnemyCollider : MonoBehaviour
         {
             sideCols.Add(col);
         }
+        bottomCol = GameObject.FindWithTag("BottomCollider").GetComponent<Collider2D>();
         enemy = GetComponent<Enemy>();
     }
 
     private void OnCollisionEnter2D(Collision2D collision)
     {
-        if (collision.collider.CompareTag("StepCollider"))
+        if (collision.otherCollider == enemyCol)
         {
-            enemy.Stepped = true;
-            enemy.IsDead = true;
-            enemyCol.enabled = false;
-            foreach (Collider2D col in sideCols)
+            if (collision.collider.CompareTag("StepCollider"))
             {
-                col.enabled = false;
+                enemy.Stepped = true;
+                enemy.IsDead = true;
+                enemyCol.enabled = false;
+                foreach (Collider2D col in sideCols)
+                {
+                    col.enabled = false;
+                }
+                bottomCol.enabled = false;
+            }
+            else if (collision.collider.CompareTag("Fireball"))
+            {
+                enemy.Collisioned = true;
+                enemy.IsDead = true;
+                enemyCol.enabled = false;
+                foreach (Collider2D col in sideCols)
+                {
+                    col.enabled = false;
+                }
+                bottomCol.enabled = false;
             }
         }
-        else if (collision.collider.CompareTag("Fireball"))
-        {
-            enemy.Collisioned = true;
-            enemy.IsDead = true;
-            enemyCol.enabled = false;
-            foreach (Collider2D col in sideCols)
-            {
-                col.enabled = false;
-            }
-        }
+        
     }
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
-        if (collision.transform.CompareTag("Ground") ||
+        if (sideCols.Contains(collision))
+        {
+            if (collision.transform.CompareTag("Ground") ||
             collision.transform.CompareTag("Stair") ||
             collision.transform.CompareTag("Brick") ||
             collision.transform.CompareTag("RandomBox") ||
             collision.transform.CompareTag("Pipe"))
+            {
+                enemy.IsRight = !enemy.IsRight;
+            }
+        }
+        
+        else
         {
-            enemy.IsRight = !enemy.IsRight;
+            if (collision.transform.CompareTag("Brick") ||
+                collision.transform.CompareTag("RandomBox"))
+            {
+                enemy.Collisioned = true;
+                enemy.IsDead = true;
+                enemyCol.enabled = false;
+                foreach (Collider2D col in sideCols)
+                {
+                    col.enabled = false;
+                }
+                bottomCol.enabled = false;
+            }
         }
     }
 }

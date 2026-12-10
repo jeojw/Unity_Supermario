@@ -10,13 +10,13 @@ public class Mushroom : Item
     {
         base.Awake();
 
-        mushroomRb = GetComponentInChildren<Rigidbody2D>();
+        mushroomRb = GetComponent<Rigidbody2D>();
     }
 
     protected override void SpawnItem()
     {
         itemAnim.SetAnimTrigger("Mushroom");
-        itemCollider.offset = new Vector2(itemCollider.offset.x, itemCollider.offset.y + 0.16f);
+        itemCollider.offset = new Vector2(itemCollider.offset.x, itemCollider.offset.y + 0.12f);
     }
 
     private void OnCollisionEnter2D(Collision2D collision)
