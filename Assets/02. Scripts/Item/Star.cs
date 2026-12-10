@@ -13,7 +13,7 @@ public class Star : Item
 
     protected override void SpawnItem()
     {
-        itemAnim.transform.CompareTag("Star");
+        itemAnim.SetAnimTrigger("Star");
     }
 
     private void FixedUpdate()

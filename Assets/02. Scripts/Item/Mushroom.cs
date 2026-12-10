@@ -12,7 +12,7 @@ public class Mushroom : Item
 
     protected override void SpawnItem()
     {
-        itemAnim.SetTrigger("Mushroom");
+        itemAnim.SetAnimTrigger("Mushroom");
     }
 
     private void FixedUpdate()

@@ -2,7 +2,7 @@ using UnityEngine;
 
 public abstract class Item : MonoBehaviour
 {
-    protected Animator itemAnim;
+    protected ItemAnim itemAnim;
     protected Collider2D itemCollider;
     protected bool _isSpawn;
     public bool IsSpawn
@@ -13,7 +13,7 @@ public abstract class Item : MonoBehaviour
 
     protected virtual void Awake()
     {
-        itemAnim = GetComponentInChildren<Animator>();
+        itemAnim = GetComponentInChildren<ItemAnim>();
         itemCollider = GetComponent<Collider2D>();
         itemCollider.enabled = false;
     }
@@ -25,7 +25,7 @@ public abstract class Item : MonoBehaviour
         }
     }
 
-    public void InitFinished()
+    public void EnableCollider()
     {
         itemCollider.enabled = true;
     }

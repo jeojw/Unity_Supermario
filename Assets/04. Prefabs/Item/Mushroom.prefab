@@ -131,6 +131,7 @@ GameObject:
   - component: {fileID: 4935027280389251607}
   - component: {fileID: 1594991278266989176}
   - component: {fileID: 4234359355537723161}
+  - component: {fileID: 6951527867296792332}
   m_Layer: 0
   m_Name: VisualMushroom
   m_TagString: Untagged
@@ -234,3 +235,15 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &6951527867296792332
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5808602693076962370}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f65290aaf51fce841a008f6393a6b55f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ItemAnim
