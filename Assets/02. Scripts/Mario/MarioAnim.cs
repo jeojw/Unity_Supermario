@@ -79,4 +79,9 @@ public class MarioAnim : MonoBehaviour
     {
         marioAnim.Play("Base Layer.Flower Mario.Flower_Attack");
     }
+
+    public void PlayAttackFinished()
+    {
+        marioAnim.SetTrigger("AttackFinished");
+    }
 }

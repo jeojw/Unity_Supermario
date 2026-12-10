@@ -13,6 +13,10 @@ public class MarioCtrl : MonoBehaviour
     private float _maxRunSpeed = 5f;
     private float _maxJumpSpeed = 6f;
     private bool _isRight = true;
+    public bool IsRight
+    {
+        get { return _isRight; }
+    }
     private bool _isRun = true;
     private bool _canMove = true;
     public bool CanMove
@@ -186,10 +190,10 @@ public class MarioCtrl : MonoBehaviour
 
             if (_curType == MarioType.FLOWER)
             {
-                if (Input.GetKeyDown(KeyCode.X) && _canAttack)
+                if (Input.GetKeyDown(KeyCode.X) && _canAttack && !_isCrouch)
                 {
                     marioAnim.PlayAttack();
-                    Instantiate(fireball, shootTransform.localPosition, Quaternion.identity);
+                    Instantiate(fireball, shootTransform.position, Quaternion.identity);
                     _canAttack = false;
                     _startFireCooldown = Time.deltaTime;
                 }                
