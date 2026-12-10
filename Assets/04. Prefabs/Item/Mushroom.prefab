@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 1194220120682627009}
   - component: {fileID: 5206311562715205995}
   - component: {fileID: 4661950828558415725}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Mushroom
   m_TagString: Mushroom
   m_Icon: {fileID: 0}
@@ -132,7 +132,7 @@ GameObject:
   - component: {fileID: 1594991278266989176}
   - component: {fileID: 4234359355537723161}
   m_Layer: 0
-  m_Name: animMushroom
+  m_Name: VisualMushroom
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

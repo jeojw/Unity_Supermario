@@ -1,9 +1,11 @@
+using System;
 using UnityEngine;
-using static MarioCtrl;
 
 public class MarioAnim : MonoBehaviour
 {
     private Animator marioAnim;
+    public event Action OnFinishedGiant;
+    public event Action OnFinishedNormal;
 
     private void Awake()
     {
@@ -25,11 +27,6 @@ public class MarioAnim : MonoBehaviour
         marioAnim.SetBool(animName, _boolen);
     }
 
-    public void AnimPlay(string animName)
-    {
-        marioAnim.Play(animName);
-    }
-
     //public void InivincibleFinished()
     //{
     //    if (_isInvincible)
@@ -37,6 +34,16 @@ public class MarioAnim : MonoBehaviour
     //        _isInvincible = false;
     //    }
     //}
+
+    public void PlayDeath()
+    {
+        marioAnim.Play("Base Layer.Normal Mario.Death");
+    }
+
+    public void PlayClear(MarioCtrl.MarioType _curType)
+    {
+        marioAnim.Play("Normal_Clear");
+    }
 
     public void PlayChangeToGiant()
     {
@@ -57,10 +64,19 @@ public class MarioAnim : MonoBehaviour
     public void PlayFinishedNormal()
     {
         marioAnim.SetTrigger("Shrink");
+
+        OnFinishedNormal?.Invoke();
     }
 
     public void PlayFinishedGiant()
     {
         marioAnim.SetTrigger("Grow");
+
+        OnFinishedGiant?.Invoke();
+    }
+
+    public void PlayAttack()
+    {
+        marioAnim.Play("Base Layer.Flower Mario.Flower_Attack");
     }
 }

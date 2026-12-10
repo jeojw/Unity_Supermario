@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 6990546692639900659}
   - component: {fileID: -75821527464321424}
   - component: {fileID: 2845714601372195923}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Star
   m_TagString: Star
   m_Icon: {fileID: 0}
@@ -132,7 +132,7 @@ GameObject:
   - component: {fileID: 5270849794039516145}
   - component: {fileID: 3432339992782606218}
   m_Layer: 0
-  m_Name: animStar
+  m_Name: VisualStar
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

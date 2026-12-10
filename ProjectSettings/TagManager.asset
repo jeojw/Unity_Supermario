@@ -16,6 +16,9 @@ TagManager:
   - Enemy
   - Goomba
   - Fireball
+  - Stair
+  - Flag
+  - ShootPos
   layers:
   - Default
   - TransparentFX
@@ -24,8 +27,8 @@ TagManager:
   - Water
   - UI
   - Player
-  - 
-  - 
+  - Fireball
+  - Item
   - 
   - 
   - 

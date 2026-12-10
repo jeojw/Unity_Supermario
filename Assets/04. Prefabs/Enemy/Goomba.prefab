@@ -146,7 +146,7 @@ GameObject:
   - component: {fileID: 4903230687484388431}
   - component: {fileID: 3581407785435037226}
   m_Layer: 0
-  m_Name: animGoomba
+  m_Name: VisualGoomba
   m_TagString: Goomba
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

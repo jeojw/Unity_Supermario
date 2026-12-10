@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 8863930852491320033}
   - component: {fileID: 4215402508389009236}
   m_Layer: 0
-  m_Name: animCoin
+  m_Name: VisualCoin
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -123,7 +123,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 93659480980075457}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Normal_Coin
   m_TagString: Untagged
   m_Icon: {fileID: 0}

@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 623425992840750809}
   - component: {fileID: 5168015835426644856}
   m_Layer: 0
-  m_Name: animRandomBox
+  m_Name: VisualRandomBox
   m_TagString: RandomBox
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -139,7 +139,7 @@ GameObject:
   - component: {fileID: 5915199629945470831}
   - component: {fileID: 4915109441470566175}
   m_Layer: 0
-  m_Name: RandomBox
+  m_Name: Normal_RandomBox
   m_TagString: RandomBox
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

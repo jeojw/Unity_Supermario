@@ -8,7 +8,10 @@ public class Block : MonoBehaviour
 
     private void Awake()
     {
-        blockAnim = GetComponentInChildren<Animator>();
+        if (!this.CompareTag("Stair"))
+        {
+            blockAnim = GetComponentInChildren<Animator>();
+        }
         blockCol = GetComponent<BoxCollider2D>();
     }
 

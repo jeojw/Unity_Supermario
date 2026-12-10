@@ -272,6 +272,7 @@ Transform:
   - {fileID: 688270660395829320}
   - {fileID: 755355776850204535}
   - {fileID: 7256925492440587113}
+  - {fileID: 8697765381404174643}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!61 &2694313230651122138
@@ -359,6 +360,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dc9a05cd93152d141b238569b0aef1c3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MarioCtrl
+  fireball: {fileID: 7904047889131498229, guid: eb83f6a86cc75354db158c3fa16966a7, type: 3}
   isClear: 0
 --- !u!114 &3206030796730893473
 MonoBehaviour:
@@ -385,7 +387,7 @@ GameObject:
   - component: {fileID: 5518495340618004236}
   - component: {fileID: 1138798528308292405}
   m_Layer: 6
-  m_Name: animMario
+  m_Name: VisualMario
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -499,6 +501,37 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f5697f6840ebe6248a6cbd16d32426ee, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MarioAnim
+--- !u!1 &6175473869208072215
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 8697765381404174643}
+  m_Layer: 6
+  m_Name: ShootPos
+  m_TagString: ShootPos
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &8697765381404174643
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6175473869208072215}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0.0911, y: 0.2024, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2788078202825920774}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &8878312349461394872
 GameObject:
   m_ObjectHideFlags: 0

@@ -105,12 +105,12 @@ public class MarioCollider : MonoBehaviour
 
         if (collision.CompareTag("Mushroom"))
         {
-            marioAnim.PlayChangeToGiant();
+            marioCtrl.ChangeToGiant();
         }
 
         else if (collision.CompareTag("Flower"))
         {
-            marioAnim.PlayChangeToFlower();
+            marioCtrl.ChangeToFlower();
         }
 
         else if (collision.CompareTag("Star"))
@@ -146,11 +146,11 @@ public class MarioCollider : MonoBehaviour
                         break;
 
                     case MarioCtrl.MarioType.GIANT:
-                        marioAnim.PlayChangeToNormal();
+                        marioCtrl.ChangeToNormal();
                         break;
 
                     case MarioCtrl.MarioType.FLOWER:
-                        marioAnim.PlayChangeToNormal();
+                        marioCtrl.ChangeToNormal();
                         break;
                 }
             }
