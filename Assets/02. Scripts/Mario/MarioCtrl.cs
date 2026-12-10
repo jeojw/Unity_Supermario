@@ -78,12 +78,14 @@ public class MarioCtrl : MonoBehaviour
     private Rigidbody2D marioRigidbody;
     private MarioAnim marioAnim;
     private SpriteRenderer spriteRenderer;
+    private MarioCollider marioCollider;
 
     private void Awake()
     {
         marioRigidbody = GetComponent<Rigidbody2D>();
         marioAnim = GetComponentInChildren<MarioAnim>();
         spriteRenderer = GetComponentInChildren<SpriteRenderer>();
+        marioCollider = GetComponent<MarioCollider>();
         shootTransform = GameObject.FindWithTag("ShootPos").transform;
     }
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -117,6 +119,8 @@ public class MarioCtrl : MonoBehaviour
     {
         _canMove = true;
         _curType = MarioType.NORMAL;
+
+        marioCollider.ChangeToNormalCollider();
     }
 
     public void ChangeToNormal()
@@ -132,6 +136,8 @@ public class MarioCtrl : MonoBehaviour
         _canMove = true;
         _isInvincible = false;
         _curType = MarioType.GIANT;
+
+        marioCollider.ChangeToGiantCollider();
     }
 
     public void ChangeToGiant()

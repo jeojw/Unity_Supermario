@@ -7,7 +7,6 @@ TagManager:
   - Ground
   - HeadCollider
   - StepCollider
-  - SideCollider
   - RandomBox
   - Brick
   - Flower
@@ -20,6 +19,8 @@ TagManager:
   - ShootPos
   - KillArea
   - Stair
+  - LeftSideCollider
+  - RightSideCollider
   layers:
   - Default
   - TransparentFX

@@ -5,18 +5,19 @@ public class MarioCollider : MonoBehaviour
 {
     private bool _stepDetected = false;
     private bool _hitDetected = false;
-    private Collider2D headCollider;
-    private Collider2D stepCollider;
-    private List<Collider2D> sideColliders = new();
+    private BoxCollider2D headCollider;
+    private BoxCollider2D stepCollider;
+    private BoxCollider2D leftSideCollider;
+    private BoxCollider2D rightSideCollider;
 
-    private Collider2D bodyCollider;
+    private BoxCollider2D bodyCollider;
     private MarioCtrl marioCtrl;
     private MarioAnim marioAnim;
 
     private void Awake()
     {
-        Collider2D[] colliders = GetComponentsInChildren<Collider2D>();
-        foreach (Collider2D col in colliders)
+        BoxCollider2D[] colliders = GetComponentsInChildren<BoxCollider2D>();
+        foreach (BoxCollider2D col in colliders)
         {
             if (col.CompareTag("HeadCollider"))
             {
@@ -26,12 +27,16 @@ public class MarioCollider : MonoBehaviour
             {
                 stepCollider = col;
             }
-            else if (col.CompareTag("SideCollider"))
+            else if (col.CompareTag("LeftSideCollider"))
             {
-                sideColliders.Add(col);
+                leftSideCollider = col;
+            }
+            else if (col.CompareTag("RightSideCollider"))
+            {
+                rightSideCollider = col;
             }
         }
-        bodyCollider = GetComponent<Collider2D>();
+        bodyCollider = GetComponent<BoxCollider2D>();
 
         marioCtrl = GetComponent<MarioCtrl>();
         marioAnim = GetComponentInChildren<MarioAnim>();
@@ -46,10 +51,12 @@ public class MarioCollider : MonoBehaviour
 
         if (collision.collider.CompareTag("Ground") ||
             collision.collider.CompareTag("Brick") ||
-            collision.collider.CompareTag("RandomBox"))
+            collision.collider.CompareTag("RandomBox") ||
+            collision.collider.CompareTag("Stair"))
         {
             if (collision.otherCollider == stepCollider &&
-                !sideColliders.Contains(collision.otherCollider))
+                collision.otherCollider != leftSideCollider &&
+                collision.otherCollider != rightSideCollider)
             {
                 marioCtrl.IsGrounded = true;
             }
@@ -119,16 +126,36 @@ public class MarioCollider : MonoBehaviour
         }
     }
 
+    private void SetCollider(BoxCollider2D col, ColliderInfo info)
+    {
+        col.offset = info.Offset;
+        col.size = info.Size;
+    }
+
+    public void ChangeToGiantCollider()
+    {
+        SetCollider(bodyCollider, MarioColliderData.GiantBody);
+        SetCollider(headCollider, MarioColliderData.GiantHead);
+        SetCollider(leftSideCollider, MarioColliderData.GiantLeftSide);
+        SetCollider(rightSideCollider, MarioColliderData.GiantRightSide);
+    }
+
+    public void ChangeToNormalCollider()
+    {
+        SetCollider(bodyCollider, MarioColliderData.NormalBody);
+        SetCollider(headCollider, MarioColliderData.NormalHead);
+        SetCollider(leftSideCollider, MarioColliderData.NormalLeftSide);
+        SetCollider(rightSideCollider, MarioColliderData.NormalRightSide);
+    }
+
     private void FixedUpdate()
     {
         if (marioCtrl.IsDead)
         {
             headCollider.enabled = false;
             stepCollider.enabled = false;
-            foreach (Collider2D col in sideColliders)
-            {
-                col.enabled = false;
-            }
+            leftSideCollider.enabled = false;
+            rightSideCollider.enabled = false;
             bodyCollider.enabled = false;
         }
         else
