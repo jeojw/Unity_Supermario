@@ -47,7 +47,8 @@ public class EnemyCollider : MonoBehaviour
         if (collision.transform.CompareTag("Ground") ||
             collision.transform.CompareTag("Stair") ||
             collision.transform.CompareTag("Brick") ||
-            collision.transform.CompareTag("RandomBox"))
+            collision.transform.CompareTag("RandomBox") ||
+            collision.transform.CompareTag("Pipe"))
         {
             enemy.IsRight = !enemy.IsRight;
         }

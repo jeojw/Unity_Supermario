@@ -52,7 +52,8 @@ public class MarioCollider : MonoBehaviour
         if (collision.collider.CompareTag("Ground") ||
             collision.collider.CompareTag("Brick") ||
             collision.collider.CompareTag("RandomBox") ||
-            collision.collider.CompareTag("Stair"))
+            collision.collider.CompareTag("Stair") ||
+            collision.collider.CompareTag("Pipe"))
         {
             if (collision.otherCollider == stepCollider &&
                 collision.otherCollider != leftSideCollider &&

@@ -21,6 +21,7 @@ TagManager:
   - Stair
   - LeftSideCollider
   - RightSideCollider
+  - Pipe
   layers:
   - Default
   - TransparentFX
