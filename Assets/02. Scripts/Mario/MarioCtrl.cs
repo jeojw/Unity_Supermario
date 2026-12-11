@@ -56,6 +56,9 @@ public class MarioCtrl : MonoBehaviour
     private float _elapsedFireCooldown = 0.0f;
     private float _startFireCooldown = 0.0f;
 
+
+    private float limitWidth;
+
     public bool isClear;
 
     public enum MarioType
@@ -75,6 +78,7 @@ public class MarioCtrl : MonoBehaviour
     private float h;
     private float v;
 
+    private CameraUpdate mainCamera;
     private Rigidbody2D marioRigidbody;
     private MarioAnim marioAnim;
     private SpriteRenderer spriteRenderer;
@@ -85,6 +89,7 @@ public class MarioCtrl : MonoBehaviour
         marioRigidbody = GetComponent<Rigidbody2D>();
         marioAnim = GetComponentInChildren<MarioAnim>();
         spriteRenderer = GetComponentInChildren<SpriteRenderer>();
+        mainCamera = GameObject.FindWithTag("MainCamera").GetComponent<CameraUpdate>();
         marioCollider = GetComponent<MarioCollider>();
         shootTransform = GameObject.FindWithTag("ShootPos").transform;
     }
@@ -92,6 +97,7 @@ public class MarioCtrl : MonoBehaviour
     void Start()
     {
         _curType = MarioType.NORMAL;
+        limitWidth = -mainCamera.MainCamWidth / 2;
     }
 
     private void Flip()
@@ -157,6 +163,11 @@ public class MarioCtrl : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        if (transform.position.x >= mainCamera.transform.position.x)
+        {
+            limitWidth = mainCamera.transform.position.x - (mainCamera.MainCamWidth / 2);
+        }
+       
         if (_canMove && !_isDead)
         {
             h = Input.GetAxisRaw("Horizontal");
@@ -231,6 +242,10 @@ public class MarioCtrl : MonoBehaviour
 
     private void FixedUpdate()
     {
+        if (transform.position.x < limitWidth)
+        {
+            transform.position = new Vector2(limitWidth, transform.position.y);
+        }
         if (!_canMove || _isDead)
         {
             marioRigidbody.linearVelocity = Vector2.zero;
