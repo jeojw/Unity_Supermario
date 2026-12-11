@@ -11,8 +11,7 @@ GameObject:
   - component: {fileID: 3129542138968831705}
   - component: {fileID: 4820812135209010210}
   - component: {fileID: 3117390895735527974}
-  - component: {fileID: 8521872089222875436}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Normal_Stair
   m_TagString: Stair
   m_Icon: {fileID: 0}
@@ -108,18 +107,6 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 0
---- !u!114 &8521872089222875436
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1042007911102175878}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 49daba1c527a37c41a33e9d30f850af9, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Block
 --- !u!1 &6752828283265276026
 GameObject:
   m_ObjectHideFlags: 0

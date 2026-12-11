@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class Mushroom : Item
 {
-    private bool _isRight = false;
+    private bool _isRight = true;
     private float _moveSpeed = 2f;
     
     Rigidbody2D mushroomRb;
@@ -19,15 +19,10 @@ public class Mushroom : Item
         itemCollider.offset = new Vector2(itemCollider.offset.x, itemCollider.offset.y + 0.12f);
     }
 
-    private void OnCollisionEnter2D(Collision2D collision)
+    public void HitByBlock()
     {
-        if (collision.transform.CompareTag("Brick") ||
-            collision.transform.CompareTag("RandomBox") ||
-            collision.transform.CompareTag("Stair") ||
-            collision.transform.CompareTag("Pipe"))
-        {
-            _isRight = !_isRight;
-        }
+        _isRight = !_isRight;
+        mushroomRb.AddForce(Vector2.up * 10.0f, ForceMode2D.Impulse);
     }
 
     protected void FixedUpdate()
@@ -36,6 +31,25 @@ public class Mushroom : Item
         {
             mushroomRb.bodyType = RigidbodyType2D.Dynamic;
             mushroomRb.linearVelocity = new Vector2(_isRight ? _moveSpeed : -_moveSpeed, mushroomRb.linearVelocity.y);
+
+            Bounds bounds = itemCollider.bounds;
+            float detectWidth = 0.1f;
+
+            Vector2 leftCenter = new Vector2(bounds.min.x - detectWidth * 0.5f, bounds.center.y);
+            Vector2 rightCenter = new Vector2(bounds.max.x + detectWidth * 0.5f, bounds.center.y);
+            Vector2 size = new Vector2(detectWidth, bounds.size.y);
+
+            Collider2D[] leftBlocks = Physics2D.OverlapBoxAll(leftCenter, size, 0f, 1 << LayerMask.NameToLayer("Block"));
+            Collider2D[] rightBlocks = Physics2D.OverlapBoxAll(rightCenter, size, 0f, 1 << LayerMask.NameToLayer("Block"));
+
+            if (leftBlocks.Length != 0)
+            {
+                _isRight = true;
+            }
+            else if (rightBlocks.Length != 0)
+            {
+                _isRight = false;
+            }
         }
     }
 }
