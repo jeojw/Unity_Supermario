@@ -59,7 +59,7 @@ public class MarioCtrl : MonoBehaviour
 
     private float limitWidth;
 
-    private bool _isClear;
+    private bool _isClear = false;
 
     public enum MarioType
     {
