@@ -4,7 +4,7 @@ using UnityEngine;
 public abstract class Block : MonoBehaviour
 {
     protected Animator blockAnim;
-    protected Collider2D blockCol;  
+    protected BoxCollider2D blockCol;  
 
     protected virtual void Awake()
     {
@@ -12,7 +12,7 @@ public abstract class Block : MonoBehaviour
         blockCol = GetComponent<BoxCollider2D>();
     }
 
-    private void OnCollisionEnter2D(Collision2D collision)
+    protected virtual void OnCollisionEnter2D(Collision2D collision)
     {
         if (collision.collider.CompareTag("HeadCollider"))
         {

@@ -59,7 +59,7 @@ public class MarioCtrl : MonoBehaviour
 
     private float limitWidth;
 
-    public bool isClear;
+    private bool _isClear;
 
     public enum MarioType
     {
@@ -160,6 +160,11 @@ public class MarioCtrl : MonoBehaviour
         _curType = MarioType.FLOWER;
     }
 
+    public void ClearStage()
+    {
+        _isClear = true;
+    }
+
     // Update is called once per frame
     void Update()
     {
@@ -232,7 +237,7 @@ public class MarioCtrl : MonoBehaviour
             marioAnim.PlayDeath();
         }
 
-        if (isClear)
+        if (_isClear)
         {
             marioAnim.PlayClear(_curType);
         }
@@ -257,54 +262,59 @@ public class MarioCtrl : MonoBehaviour
             marioRigidbody.mass = 1f;
         }
 
-        if (transform.position.x >= limitWidth)
+        if (!_isClear)
         {
-            if (!_isCrouch)
+            if (transform.position.x >= limitWidth)
             {
-                if (h > 0)
+                if (!_isCrouch)
                 {
-                    marioRigidbody.AddForce(_isRun ? Vector2.right * _runForce : Vector2.right * _walkForce);
-                }
-                else if (h < 0)
-                {
-                    marioRigidbody.AddForce(_isRun ? -Vector2.right * _runForce : -Vector2.right * _walkForce);
-                }
+                    if (h > 0)
+                    {
+                        marioRigidbody.AddForce(_isRun ? Vector2.right * _runForce : Vector2.right * _walkForce);
+                    }
+                    else if (h < 0)
+                    {
+                        marioRigidbody.AddForce(_isRun ? -Vector2.right * _runForce : -Vector2.right * _walkForce);
+                    }
 
-                if (_isRun)
-                {
-                    marioRigidbody.linearVelocity = new Vector2(Mathf.Clamp(marioRigidbody.linearVelocity.x, -_maxRunSpeed, _maxRunSpeed),
-                                                           marioRigidbody.linearVelocity.y);
-                }
-                else
-                {
-                    marioRigidbody.linearVelocity = new Vector2(Mathf.Clamp(marioRigidbody.linearVelocity.x, -_maxWalkSpeed, _maxWalkSpeed),
-                                                           marioRigidbody.linearVelocity.y);
-                }
+                    if (_isRun)
+                    {
+                        marioRigidbody.linearVelocity = new Vector2(Mathf.Clamp(marioRigidbody.linearVelocity.x, -_maxRunSpeed, _maxRunSpeed),
+                                                               marioRigidbody.linearVelocity.y);
+                    }
+                    else
+                    {
+                        marioRigidbody.linearVelocity = new Vector2(Mathf.Clamp(marioRigidbody.linearVelocity.x, -_maxWalkSpeed, _maxWalkSpeed),
+                                                               marioRigidbody.linearVelocity.y);
+                    }
 
-                if ((h > 0 && !_isRight) ||
-                (h < 0 && _isRight))
-                {
-                    Flip();
+                    if ((h > 0 && !_isRight) ||
+                    (h < 0 && _isRight))
+                    {
+                        Flip();
+                    }
                 }
             }
-        }
 
-        if (_isJump)
+            if (_isJump)
+            {
+                marioRigidbody.AddForce(Vector2.up * _jumpForce, ForceMode2D.Impulse);
+            }
+
+            if (marioRigidbody.linearVelocity.y >= _maxJumpSpeed)
+            {
+                _isJump = false;
+            }
+
+            if (_isStepped)
+            {
+                marioRigidbody.AddForce(Vector2.up * _stepForce, ForceMode2D.Impulse);
+                _isStepped = false;
+            }
+        }
+        else
         {
-            marioRigidbody.AddForce(Vector2.up * _jumpForce, ForceMode2D.Impulse);
-        }
 
-        if (marioRigidbody.linearVelocity.y >= _maxJumpSpeed)
-        {
-            _isJump = false;
         }
-
-        if (_isStepped)
-        {
-            marioRigidbody.AddForce(Vector2.up * _stepForce, ForceMode2D.Impulse);
-            _isStepped = false;
-        }
-
-        //Debug.Log(marioRigidbody.linearVelocity.x);
     }
 }

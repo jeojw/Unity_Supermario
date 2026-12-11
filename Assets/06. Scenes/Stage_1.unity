@@ -1183,26 +1183,6 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 4906076369204998152, guid: b9a2ef375ca45bb4ebf2aa41465dcc01, type: 3}
-      propertyPath: m_Size.y
-      value: 1.44
-      objectReference: {fileID: 0}
-    - target: {fileID: 4906076369204998152, guid: b9a2ef375ca45bb4ebf2aa41465dcc01, type: 3}
-      propertyPath: m_Offset.x
-      value: 0.08
-      objectReference: {fileID: 0}
-    - target: {fileID: 4906076369204998152, guid: b9a2ef375ca45bb4ebf2aa41465dcc01, type: 3}
-      propertyPath: m_Offset.y
-      value: 0.72
-      objectReference: {fileID: 0}
-    - target: {fileID: 4906076369204998152, guid: b9a2ef375ca45bb4ebf2aa41465dcc01, type: 3}
-      propertyPath: m_SpriteTilingProperty.newSize.y
-      value: 1.44
-      objectReference: {fileID: 0}
-    - target: {fileID: 6939520074975534302, guid: b9a2ef375ca45bb4ebf2aa41465dcc01, type: 3}
-      propertyPath: m_Size.y
-      value: 1.44
-      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -1683,7 +1663,7 @@ Transform:
   m_GameObject: {fileID: 519420028}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: -10}
+  m_LocalPosition: {x: 131.6, y: 0, z: -10}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -2901,10 +2881,6 @@ PrefabInstance:
     - target: {fileID: 2474717486702574517, guid: 74699ff48aab37446907dd592218ffb8, type: 3}
       propertyPath: m_Name
       value: Flag_Head
-      objectReference: {fileID: 0}
-    - target: {fileID: 4158108176106943545, guid: 74699ff48aab37446907dd592218ffb8, type: 3}
-      propertyPath: m_Offset.x
-      value: 0.08
       objectReference: {fileID: 0}
     - target: {fileID: 5079588856941380029, guid: 74699ff48aab37446907dd592218ffb8, type: 3}
       propertyPath: m_LocalPosition.x
@@ -4226,11 +4202,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 2788078202825920774, guid: d75a2de2511d5d0448468b98766e047a, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -7.05
+      value: 126.3
       objectReference: {fileID: 0}
     - target: {fileID: 2788078202825920774, guid: d75a2de2511d5d0448468b98766e047a, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -3.0976
+      value: 2.042
       objectReference: {fileID: 0}
     - target: {fileID: 2788078202825920774, guid: d75a2de2511d5d0448468b98766e047a, type: 3}
       propertyPath: m_LocalPosition.z

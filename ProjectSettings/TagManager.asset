@@ -23,6 +23,7 @@ TagManager:
   - RightSideCollider
   - Pipe
   - BottomCollider
+  - FlagBanner
   layers:
   - Default
   - TransparentFX
@@ -36,7 +37,7 @@ TagManager:
   - Enemy
   - Block
   - Camera
-  - 
+  - Flag
   - 
   - 
   - 

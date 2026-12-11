@@ -96,7 +96,12 @@ public class MarioCollider : MonoBehaviour
         {
             return;
         }
-        if (collision.collider.CompareTag("Ground") && collision.otherCollider == stepCollider)
+        if ((collision.collider.CompareTag("Ground") ||
+             collision.collider.CompareTag("Brick") ||
+             collision.collider.CompareTag("RandomBox") ||
+             collision.collider.CompareTag("Stair") ||
+             collision.collider.CompareTag("Pipe")) &&
+             collision.otherCollider == stepCollider)
         {
             marioCtrl.IsGrounded = false;
         }
