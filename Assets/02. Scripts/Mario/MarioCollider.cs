@@ -12,7 +12,6 @@ public class MarioCollider : MonoBehaviour
 
     private BoxCollider2D bodyCollider;
     private MarioCtrl marioCtrl;
-    private MarioAnim marioAnim;
 
     private void Awake()
     {
@@ -39,7 +38,6 @@ public class MarioCollider : MonoBehaviour
         bodyCollider = GetComponent<BoxCollider2D>();
 
         marioCtrl = GetComponent<MarioCtrl>();
-        marioAnim = GetComponentInChildren<MarioAnim>();
     }
 
     private void OnCollisionEnter2D(Collision2D collision)
@@ -125,6 +123,11 @@ public class MarioCollider : MonoBehaviour
         {
 
         }
+    }
+
+    public Vector2 GetColliderSize()
+    {
+        return bodyCollider.size;
     }
 
     private void SetCollider(BoxCollider2D col, ColliderInfo info)

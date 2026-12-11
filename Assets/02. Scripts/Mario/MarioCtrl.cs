@@ -242,10 +242,6 @@ public class MarioCtrl : MonoBehaviour
 
     private void FixedUpdate()
     {
-        if (transform.position.x < limitWidth)
-        {
-            transform.position = new Vector2(limitWidth, transform.position.y);
-        }
         if (!_canMove || _isDead)
         {
             marioRigidbody.linearVelocity = Vector2.zero;
@@ -261,32 +257,35 @@ public class MarioCtrl : MonoBehaviour
             marioRigidbody.mass = 1f;
         }
 
-        if (!_isCrouch)
+        if (transform.position.x >= limitWidth)
         {
-            if (h > 0)
+            if (!_isCrouch)
             {
-                marioRigidbody.AddForce(_isRun ? Vector2.right * _runForce : Vector2.right * _walkForce);
-            }
-            else if (h < 0)
-            {
-                marioRigidbody.AddForce(_isRun ? -Vector2.right * _runForce : -Vector2.right * _walkForce);
-            }
+                if (h > 0)
+                {
+                    marioRigidbody.AddForce(_isRun ? Vector2.right * _runForce : Vector2.right * _walkForce);
+                }
+                else if (h < 0)
+                {
+                    marioRigidbody.AddForce(_isRun ? -Vector2.right * _runForce : -Vector2.right * _walkForce);
+                }
 
-            if (_isRun)
-            {
-                marioRigidbody.linearVelocity = new Vector2(Mathf.Clamp(marioRigidbody.linearVelocity.x, -_maxRunSpeed, _maxRunSpeed),
-                                                       marioRigidbody.linearVelocity.y);
-            }
-            else
-            {
-                marioRigidbody.linearVelocity = new Vector2(Mathf.Clamp(marioRigidbody.linearVelocity.x, -_maxWalkSpeed, _maxWalkSpeed),
-                                                       marioRigidbody.linearVelocity.y);
-            }
+                if (_isRun)
+                {
+                    marioRigidbody.linearVelocity = new Vector2(Mathf.Clamp(marioRigidbody.linearVelocity.x, -_maxRunSpeed, _maxRunSpeed),
+                                                           marioRigidbody.linearVelocity.y);
+                }
+                else
+                {
+                    marioRigidbody.linearVelocity = new Vector2(Mathf.Clamp(marioRigidbody.linearVelocity.x, -_maxWalkSpeed, _maxWalkSpeed),
+                                                           marioRigidbody.linearVelocity.y);
+                }
 
-            if ((h > 0 && !_isRight) ||
-            (h < 0 && _isRight))
-            {
-                Flip();
+                if ((h > 0 && !_isRight) ||
+                (h < 0 && _isRight))
+                {
+                    Flip();
+                }
             }
         }
 
