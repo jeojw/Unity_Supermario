@@ -5,7 +5,6 @@ public class EnemyCollider : MonoBehaviour
 {
     private Collider2D enemyCol;
     private List<Collider2D> sideCols = new();
-    private Collider2D bottomCol;
     private Enemy enemy;
 
     private void Awake()
@@ -16,8 +15,18 @@ public class EnemyCollider : MonoBehaviour
         {
             sideCols.Add(col);
         }
-        bottomCol = GameObject.FindWithTag("BottomCollider").GetComponent<Collider2D>();
         enemy = GetComponent<Enemy>();
+    }
+
+    public void HitByBlock()
+    {
+        enemy.Collisioned = true;
+        enemy.IsDead = true;
+        enemyCol.enabled = false;
+        foreach (Collider2D col in sideCols)
+        {
+            col.enabled = false;
+        }
     }
 
     private void OnCollisionEnter2D(Collision2D collision)
@@ -33,7 +42,6 @@ public class EnemyCollider : MonoBehaviour
                 {
                     col.enabled = false;
                 }
-                bottomCol.enabled = false;
             }
             else if (collision.collider.CompareTag("Fireball"))
             {
@@ -44,7 +52,6 @@ public class EnemyCollider : MonoBehaviour
                 {
                     col.enabled = false;
                 }
-                bottomCol.enabled = false;
             }
         }
         
@@ -76,7 +83,6 @@ public class EnemyCollider : MonoBehaviour
                 {
                     col.enabled = false;
                 }
-                bottomCol.enabled = false;
             }
         }
     }

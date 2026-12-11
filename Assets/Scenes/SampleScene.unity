@@ -131,6 +131,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Goomba
       objectReference: {fileID: 0}
+    - target: {fileID: 128023312034209963, guid: 6192ec26b6064a846aa4fbe7110e1b24, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 5344572683779402253, guid: 6192ec26b6064a846aa4fbe7110e1b24, type: 3}
       propertyPath: m_LocalPosition.x
       value: -1.1186588
@@ -401,7 +405,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2771759121684049567, guid: 06d968eead8b8a54f9775298b1b09617, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -1.302
+      value: -1.322
       objectReference: {fileID: 0}
     - target: {fileID: 2771759121684049567, guid: 06d968eead8b8a54f9775298b1b09617, type: 3}
       propertyPath: m_LocalPosition.y

@@ -26,6 +26,8 @@ public class RandomBox : Block
     protected override void OnHit()
     {
         blockAnim.SetTrigger("RandomBox_Collision");
+
+        HitEnemy();
     }
 
     private void StartSpawnItem()

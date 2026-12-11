@@ -4,7 +4,7 @@ using UnityEngine;
 public abstract class Block : MonoBehaviour
 {
     protected Animator blockAnim;
-    protected Collider2D blockCol;
+    protected Collider2D blockCol;  
 
     protected virtual void Awake()
     {
@@ -17,6 +17,25 @@ public abstract class Block : MonoBehaviour
         if (collision.collider.CompareTag("HeadCollider"))
         {
             OnHit();
+        }
+    }
+
+    protected void HitEnemy()
+    {
+        // Physics2D를 이용해서 몬스터 감지
+        Bounds bounds = blockCol.bounds;
+        float detectHeight = 0.1f;
+
+        Vector2 center = new Vector2(bounds.center.x, bounds.max.y + detectHeight * 0.5f);
+        Vector2 size = new Vector2(bounds.size.x, detectHeight);
+
+        Collider2D[] enemies = Physics2D.OverlapBoxAll(center, size, 0f, 1 << LayerMask.NameToLayer("Enemy"));
+
+        foreach (Collider2D enemy in enemies)
+        {
+            EnemyCollider enCol = enemy.GetComponentInParent<EnemyCollider>();
+
+            enCol.HitByBlock();
         }
     }
 
