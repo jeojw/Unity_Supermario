@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 6891174395759220034}
   - component: {fileID: 6634313364109083441}
-  - component: {fileID: 1992294020166370073}
+  - component: {fileID: 4450119579689996418}
   m_Layer: 0
   m_Name: Normal_Floor
   m_TagString: Ground
@@ -87,12 +87,12 @@ SpriteRenderer:
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 2
-  m_Size: {x: 10, y: 0.96}
+  m_Size: {x: 0.16, y: 0.96}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
---- !u!61 &1992294020166370073
+--- !u!61 &4450119579689996418
 BoxCollider2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -126,15 +126,15 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
+  m_Offset: {x: 0.08, y: 0}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0.5}
+    pivot: {x: 0, y: 0.5}
     oldSize: {x: 0.16, y: 0.16}
-    newSize: {x: 10, y: 0.96}
+    newSize: {x: 0.16, y: 0.96}
     adaptiveTilingThreshold: 0.5
     drawMode: 2
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 10, y: 0.96}
+  m_Size: {x: 0.16, y: 0.16}
   m_EdgeRadius: 0
