@@ -68,22 +68,6 @@ public class MarioCollider : MonoBehaviour
                 _hitDetected = true;
             }
         }
-
-        if (collision.otherCollider == headCollider)
-        {
-            if (collision.collider.CompareTag("Ground"))
-            {
-
-            }
-            else if (collision.collider.CompareTag("RandomBox"))
-            {
-
-            }
-            else if (collision.collider.CompareTag("Brick"))
-            {
-
-            }
-        }
     }
 
     private void OnCollisionExit2D(Collision2D collision)

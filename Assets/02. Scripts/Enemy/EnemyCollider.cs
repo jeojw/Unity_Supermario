@@ -3,18 +3,12 @@ using UnityEngine;
 
 public class EnemyCollider : MonoBehaviour
 {
-    private Collider2D enemyCol;
-    private List<Collider2D> sideCols = new();
+    private BoxCollider2D enemyCol;
     private Enemy enemy;
 
     private void Awake()
     {
-        enemyCol = GetComponent<Collider2D>();
-        Collider2D[] colliders = GetComponentsInChildren<Collider2D>();
-        foreach (Collider2D col in colliders)
-        {
-            sideCols.Add(col);
-        }
+        enemyCol = GetComponent<BoxCollider2D>();
         enemy = GetComponent<Enemy>();
     }
 
@@ -23,10 +17,6 @@ public class EnemyCollider : MonoBehaviour
         enemy.Collisioned = true;
         enemy.IsDead = true;
         enemyCol.enabled = false;
-        foreach (Collider2D col in sideCols)
-        {
-            col.enabled = false;
-        }
     }
 
     private void OnCollisionEnter2D(Collision2D collision)
@@ -38,20 +28,12 @@ public class EnemyCollider : MonoBehaviour
                 enemy.Stepped = true;
                 enemy.IsDead = true;
                 enemyCol.enabled = false;
-                foreach (Collider2D col in sideCols)
-                {
-                    col.enabled = false;
-                }
             }
             else if (collision.collider.CompareTag("Fireball"))
             {
                 enemy.Collisioned = true;
                 enemy.IsDead = true;
                 enemyCol.enabled = false;
-                foreach (Collider2D col in sideCols)
-                {
-                    col.enabled = false;
-                }
             }
         }
         
@@ -59,30 +41,36 @@ public class EnemyCollider : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
-        if (sideCols.Contains(collision))
+        if (collision.transform.CompareTag("Brick") ||
+            collision.transform.CompareTag("RandomBox"))
         {
-            if (collision.transform.CompareTag("Ground") ||
-            collision.transform.CompareTag("Stair") ||
-            collision.transform.CompareTag("Brick") ||
-            collision.transform.CompareTag("RandomBox") ||
-            collision.transform.CompareTag("Pipe"))
-            {
-                enemy.IsRight = !enemy.IsRight;
-            }
+            enemy.Collisioned = true;
+            enemy.IsDead = true;
+            enemyCol.enabled = false;
         }
-        
-        else
+    }
+
+    private void FixedUpdate()
+    {
+        if (enemyCol.enabled)
         {
-            if (collision.transform.CompareTag("Brick") ||
-                collision.transform.CompareTag("RandomBox"))
+            Bounds bounds = enemyCol.bounds;
+            float detectWidth = 0.02f;
+
+            Vector2 leftCenter = new Vector2(bounds.min.x - detectWidth * 0.5f, bounds.center.y);
+            Vector2 rightCenter = new Vector2(bounds.max.x + detectWidth * 0.5f, bounds.center.y);
+            Vector2 size = new Vector2(detectWidth, bounds.size.y);
+
+            Collider2D[] leftBlocks = Physics2D.OverlapBoxAll(leftCenter, size, 0f, 1 << LayerMask.NameToLayer("Block"));
+            Collider2D[] rightBlocks = Physics2D.OverlapBoxAll(rightCenter, size, 0f, 1 << LayerMask.NameToLayer("Block"));
+
+            if (leftBlocks.Length != 0)
             {
-                enemy.Collisioned = true;
-                enemy.IsDead = true;
-                enemyCol.enabled = false;
-                foreach (Collider2D col in sideCols)
-                {
-                    col.enabled = false;
-                }
+                enemy.IsRight = true;
+            }
+            else if (rightBlocks.Length != 0)
+            {
+                enemy.IsRight = false;
             }
         }
     }
