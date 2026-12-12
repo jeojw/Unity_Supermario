@@ -24,6 +24,7 @@ TagManager:
   - Pipe
   - BottomCollider
   - FlagBanner
+  - CastleCollider
   layers:
   - Default
   - TransparentFX

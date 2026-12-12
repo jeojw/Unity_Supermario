@@ -1,41 +1,48 @@
 using UnityEngine;
 
-public class Enemy : MonoBehaviour
+public abstract class Enemy : MonoBehaviour
 {
-    private float _walkSpeed = 2f;
-    private bool _stepped = false;
+    protected float _walkSpeed = 2f;
+    protected bool _stepped = false;
     public bool Stepped
     {
         set { _stepped = value; }
     }
-    private bool _collisioned = false;
+    protected bool _collisioned = false;
     public bool Collisioned
     {
         set { _collisioned = value; }
     }
-    private bool _isDead = false;
+    protected bool _isDead = false;
     public bool IsDead
     {
         get { return _isDead; }
         set { _isDead = value; }
     }
-    private bool _isRight = false;
+    protected bool _isRight = false;
     public bool IsRight
     {
         get { return _isRight; }
         set { _isRight = value; }
     }
-    private Rigidbody2D enemyRb;
-    private EnemyAnim enemyAnim;
-    private void Awake()
+    protected bool detectCamera = false;
+
+    protected Rigidbody2D enemyRb;
+    protected EnemyAnim enemyAnim;
+    protected void Awake()
     {
         enemyRb = GetComponent<Rigidbody2D>();
         enemyAnim = GetComponentInChildren<EnemyAnim>();
     }
 
     // Update is called once per frame
-    void Update()
+    protected void Update()
     {
+        if (Camera.main.transform.position.x + (Camera.main.orthographicSize * 2f * Camera.main.aspect / 2) > transform.position.x)
+        {
+            detectCamera = true;
+        }
+
         if (!_isDead)
         {
             enemyAnim.SetMove(_walkSpeed);
@@ -51,15 +58,14 @@ public class Enemy : MonoBehaviour
             }
             else if (_collisioned)
             {
-                Debug.Log("Die");
                 enemyAnim.PlayDeathAnimCollisioned();
             }
         }
     }
 
-    private void FixedUpdate()
+    protected void FixedUpdate()
     {
-        if (!_isDead)
+        if (!_isDead && detectCamera)
         {
             enemyRb.linearVelocity = new Vector2(_isRight ? _walkSpeed : -_walkSpeed, enemyRb.linearVelocity.y);
         }

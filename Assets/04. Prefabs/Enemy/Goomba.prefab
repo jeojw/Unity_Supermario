@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 5344572683779402253}
   - component: {fileID: 2675409757140049236}
   - component: {fileID: 2261117048499046668}
-  - component: {fileID: 7565736496477375988}
+  - component: {fileID: 6519345570910159018}
   - component: {fileID: 8107288528452348483}
   m_Layer: 9
   m_Name: Goomba
@@ -111,7 +111,7 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 4
---- !u!114 &7565736496477375988
+--- !u!114 &6519345570910159018
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -120,9 +120,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 128023312034209963}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 13df0335070ca7148975474d38bf7c35, type: 3}
+  m_Script: {fileID: 11500000, guid: b91ed6d8978100942840ff4c6a1956b7, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Enemy
+  m_EditorClassIdentifier: Assembly-CSharp::Goomba
 --- !u!114 &8107288528452348483
 MonoBehaviour:
   m_ObjectHideFlags: 0

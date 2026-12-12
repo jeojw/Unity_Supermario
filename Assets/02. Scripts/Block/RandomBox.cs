@@ -3,7 +3,9 @@ using UnityEngine;
 public class RandomBox : Block
 {
     [SerializeField]
-    private GameObject itemPrefab;
+    private GameObject mushroomPrefab;
+    [SerializeField]
+    private GameObject flowerPrefab;
     private BlockAnim blockAnimEvent;
 
     protected override void Awake()
@@ -32,7 +34,7 @@ public class RandomBox : Block
 
     private void StartSpawnItem()
     {
-        GameObject spawnedItem = Instantiate(itemPrefab, transform.position, Quaternion.identity);
+        GameObject spawnedItem = Instantiate(mushroomPrefab, transform.position, Quaternion.identity);
         spawnedItem.GetComponent<Item>().IsSpawn = true;
     }
 }

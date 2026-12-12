@@ -2,6 +2,7 @@ using UnityEngine;
 
 public class MarioCtrl : MonoBehaviour
 {
+    public static MarioCtrl Instance { get; private set; }
     [SerializeField]
     private GameObject fireball;
     private Transform shootTransform;
@@ -52,13 +53,14 @@ public class MarioCtrl : MonoBehaviour
     }
     private bool _isCrouch = false;
     private bool _canAttack = true;
-    private float _fireCooldown = 0.5f;
+    private float _fireCooldown = 0.2f;
     private float _elapsedFireCooldown = 0.0f;
     private float _startFireCooldown = 0.0f;
 
 
+    private float cameraWidth;
     private float limitWidth;
-
+   
     private bool _isClear = false;
 
     public enum MarioType
@@ -78,7 +80,6 @@ public class MarioCtrl : MonoBehaviour
     private float h;
     private float v;
 
-    private CameraUpdate mainCamera;
     private Rigidbody2D marioRigidbody;
     private MarioAnim marioAnim;
     private SpriteRenderer spriteRenderer;
@@ -86,18 +87,35 @@ public class MarioCtrl : MonoBehaviour
 
     private void Awake()
     {
+        if (Instance != null && Instance != this)
+        {
+            Destroy(gameObject);
+            return;
+        }
+
+        Instance = this;
+
         marioRigidbody = GetComponent<Rigidbody2D>();
         marioAnim = GetComponentInChildren<MarioAnim>();
         spriteRenderer = GetComponentInChildren<SpriteRenderer>();
-        mainCamera = GameObject.FindWithTag("MainCamera").GetComponent<CameraUpdate>();
         marioCollider = GetComponent<MarioCollider>();
         shootTransform = GameObject.FindWithTag("ShootPos").transform;
     }
+
+    private void OnDestroy()
+    {
+        if (Instance == this)
+        {
+            Instance = null;
+        }
+    }
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        _curType = MarioType.NORMAL;
-        limitWidth = -mainCamera.MainCamWidth / 2;
+        _curType = MarioType.FLOWER;
+        cameraWidth = Camera.main.orthographicSize * 2f * Camera.main.aspect;
+        limitWidth = -cameraWidth / 2;
     }
 
     private void Flip()
@@ -168,9 +186,9 @@ public class MarioCtrl : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (transform.position.x >= mainCamera.transform.position.x)
+        if (transform.position.x >= Camera.main.transform.position.x)
         {
-            limitWidth = mainCamera.transform.position.x - (mainCamera.MainCamWidth / 2);
+            limitWidth = Camera.main.transform.position.x - (cameraWidth / 2);
         }
        
         if (_canMove && !_isDead)
@@ -210,23 +228,30 @@ public class MarioCtrl : MonoBehaviour
 
             _isRun = (h != 0 && (Input.GetKey(KeyCode.RightControl) || Input.GetKey(KeyCode.LeftControl)));
 
+            Debug.Log(_canAttack);
             if (_curType == MarioType.FLOWER)
             {
-                if (Input.GetKeyDown(KeyCode.X) && !_isCrouch)
+                if (_canAttack)
                 {
-                    marioAnim.PlayAttack();
-                    GameObject ball = Instantiate(fireball, shootTransform.position, Quaternion.identity);
-                    ball.GetComponent<Fireball>().IsRight = _isRight;
-                    _canAttack = false;
-                    _startFireCooldown = Time.deltaTime;
-                }                
-            }
-
-            _elapsedFireCooldown = Time.deltaTime - _startFireCooldown;
-            if (_elapsedFireCooldown >= _fireCooldown)
-            {
-                _elapsedFireCooldown = 0.0f;
-                _canAttack = true;
+                    if (Input.GetKeyDown(KeyCode.X) && !_isCrouch)
+                    {
+                        _canAttack = false;
+                        marioAnim.PlayAttack();
+                        GameObject ball = Instantiate(fireball, shootTransform.position, Quaternion.identity);
+                        ball.GetComponent<Fireball>().IsRight = _isRight;
+                        _startFireCooldown = Time.time;
+                    }
+                }
+                else
+                {
+                    _elapsedFireCooldown = Time.time - _startFireCooldown;
+                    
+                    if (_elapsedFireCooldown >= _fireCooldown)
+                    {
+                        _elapsedFireCooldown = 0.0f;
+                        _canAttack = true;
+                    }
+                }
             }
 
             _isCrouch = _curType != MarioType.NORMAL && Input.GetKey(KeyCode.DownArrow);

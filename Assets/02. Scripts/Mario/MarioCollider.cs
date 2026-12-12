@@ -9,9 +9,7 @@ public class MarioCollider : MonoBehaviour
     private BoxCollider2D stepCollider;
     private BoxCollider2D leftSideCollider;
     private BoxCollider2D rightSideCollider;
-
     private BoxCollider2D bodyCollider;
-    private MarioCtrl marioCtrl;
 
     private void Awake()
     {
@@ -36,13 +34,11 @@ public class MarioCollider : MonoBehaviour
             }
         }
         bodyCollider = GetComponent<BoxCollider2D>();
-
-        marioCtrl = GetComponent<MarioCtrl>();
     }
 
     private void OnCollisionEnter2D(Collision2D collision)
     {
-        if (marioCtrl.IsDead)
+        if (MarioCtrl.Instance.IsDead)
         {
             return;
         }
@@ -57,7 +53,7 @@ public class MarioCollider : MonoBehaviour
                 collision.otherCollider != leftSideCollider &&
                 collision.otherCollider != rightSideCollider)
             {
-                marioCtrl.IsGrounded = true;
+                MarioCtrl.Instance.IsGrounded = true;
             }
         }
 
@@ -92,7 +88,7 @@ public class MarioCollider : MonoBehaviour
 
     private void OnCollisionExit2D(Collision2D collision)
     {
-        if (marioCtrl.IsDead)
+        if (MarioCtrl.Instance.IsDead)
         {
             return;
         }
@@ -103,30 +99,35 @@ public class MarioCollider : MonoBehaviour
              collision.collider.CompareTag("Pipe")) &&
              collision.otherCollider == stepCollider)
         {
-            marioCtrl.IsGrounded = false;
+            MarioCtrl.Instance.IsGrounded = false;
         }
     }
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
-        if (marioCtrl.IsInvincible || marioCtrl.IsDead)
+        if (MarioCtrl.Instance.IsInvincible || MarioCtrl.Instance.IsDead)
         {
             return;            
         }
 
         if (collision.CompareTag("Mushroom"))
         {
-            marioCtrl.ChangeToGiant();
+            MarioCtrl.Instance.ChangeToGiant();
         }
 
         else if (collision.CompareTag("Flower"))
         {
-            marioCtrl.ChangeToFlower();
+            MarioCtrl.Instance.ChangeToFlower();
         }
 
         else if (collision.CompareTag("Star"))
         {
 
+        }
+
+        else if (collision.CompareTag("KillArea"))
+        {
+            MarioCtrl.Instance.IsDead = true;
         }
     }
 
@@ -159,7 +160,7 @@ public class MarioCollider : MonoBehaviour
 
     private void FixedUpdate()
     {
-        if (marioCtrl.IsDead)
+        if (MarioCtrl.Instance.IsDead)
         {
             headCollider.enabled = false;
             stepCollider.enabled = false;
@@ -171,22 +172,22 @@ public class MarioCollider : MonoBehaviour
         {
             if (_stepDetected)
             {
-                marioCtrl.IsStepped = true;
+                MarioCtrl.Instance.IsStepped = true;
             }
             else if (_hitDetected)
             {
-                switch (marioCtrl.CurType)
+                switch (MarioCtrl.Instance.CurType)
                 {
                     case MarioCtrl.MarioType.NORMAL:
-                        marioCtrl.IsDead = true;
+                        MarioCtrl.Instance.IsDead = true;
                         break;
 
                     case MarioCtrl.MarioType.GIANT:
-                        marioCtrl.ChangeToNormal();
+                        MarioCtrl.Instance.ChangeToNormal();
                         break;
 
                     case MarioCtrl.MarioType.FLOWER:
-                        marioCtrl.ChangeToNormal();
+                        MarioCtrl.Instance.ChangeToNormal();
                         break;
                 }
             }
