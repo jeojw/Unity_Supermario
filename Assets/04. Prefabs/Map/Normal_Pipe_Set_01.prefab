@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 4537242045496659987}
   - component: {fileID: 4905212502586430816}
   - component: {fileID: 7234551546274948689}
-  m_Layer: 10
+  m_Layer: 16
   m_Name: Normal_Pipe_Set_01
   m_TagString: Pipe
   m_Icon: {fileID: 0}

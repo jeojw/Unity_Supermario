@@ -9,7 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 523063224743600195}
-  m_Layer: 10
+  m_Layer: 0
   m_Name: Normal_RandomBoxRoot
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -46,7 +46,7 @@ GameObject:
   - component: {fileID: 3152688644833296624}
   - component: {fileID: 4353188710516035284}
   - component: {fileID: 4985456690852957159}
-  m_Layer: 0
+  m_Layer: 14
   m_Name: Normal_RandomBox
   m_TagString: RandomBox
   m_Icon: {fileID: 0}
@@ -207,7 +207,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 41ada89ff58e1b04ab1adfeb3c939e2e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RandomBox
-  itemPrefab: {fileID: 4032663788910416831, guid: 721febae1cd71bd46a0d05007132a3ee, type: 3}
+  mushroomPrefab: {fileID: 0}
+  flowerPrefab: {fileID: 0}
 --- !u!114 &4985456690852957159
 MonoBehaviour:
   m_ObjectHideFlags: 0

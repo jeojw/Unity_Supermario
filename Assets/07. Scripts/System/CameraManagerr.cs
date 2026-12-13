@@ -1,7 +1,7 @@
 using UnityEngine;
 using static UnityEditor.PlayerSettings;
 
-public class CameraUpdate : MonoBehaviour
+public class CameraManager : MonoBehaviour
 {
     [SerializeField]
     private Transform target;

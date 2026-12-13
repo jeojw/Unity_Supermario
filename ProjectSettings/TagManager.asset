@@ -19,8 +19,6 @@ TagManager:
   - ShootPos
   - KillArea
   - Stair
-  - LeftSideCollider
-  - RightSideCollider
   - Pipe
   - BottomCollider
   - FlagBanner
@@ -39,10 +37,10 @@ TagManager:
   - Block
   - Camera
   - Flag
-  - 
-  - 
-  - 
-  - 
+  - Ground
+  - RandomBox
+  - Brick
+  - Pipe
   - 
   - 
   - 

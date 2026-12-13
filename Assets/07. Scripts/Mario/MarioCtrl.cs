@@ -1,5 +1,7 @@
 using System;
 using UnityEngine;
+using UnityEngine.Rendering.UI;
+using static UnityEngine.Rendering.DebugUI;
 
 public class MarioCtrl : MonoBehaviour
 {
@@ -30,8 +32,20 @@ public class MarioCtrl : MonoBehaviour
     public bool IsInvincible
     {
         get { return _isInvincible; }
-        set { _isInvincible = value; }
     }
+    private float _invincibleTime = 2.0f;
+    private float _elapsedInvincible = 0.0f;
+    private float _startInvincible = 0.0f;
+    private bool _isStar = false;
+    public bool IsStar
+    {
+        get { return _isStar; }
+        set { _isStar = value; }
+    }
+    private float _starTime = 2.0f;
+    private float _elapsedStar = 0.0f;
+    private float _startStar = 0.0f;
+
     private bool _isDead = false;
     public bool IsDead
     {
@@ -149,6 +163,7 @@ public class MarioCtrl : MonoBehaviour
         _curType = MarioType.NORMAL;
 
         marioCollider.ChangeToNormalCollider();
+        _startInvincible = Time.time;
     }
 
     public void ChangeToNormal()
@@ -275,6 +290,19 @@ public class MarioCtrl : MonoBehaviour
 
             return;
         }
+
+        if (_startInvincible > 0.0f)
+        {
+            _elapsedInvincible = Time.time - _startInvincible;
+            if (_elapsedInvincible >= _invincibleTime)
+            {
+                _elapsedInvincible = 0.0f;
+                _startInvincible = 0.0f;
+                _isInvincible = false;
+            }
+        }
+
+        Physics2D.IgnoreLayerCollision(LayerMask.NameToLayer("Player"), LayerMask.NameToLayer("Enemy"), _isInvincible);
 
         if (_isClear)
         {

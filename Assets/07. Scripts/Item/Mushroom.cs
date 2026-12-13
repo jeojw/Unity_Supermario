@@ -39,8 +39,16 @@ public class Mushroom : Item
             Vector2 rightCenter = new Vector2(bounds.max.x + detectWidth * 0.5f, bounds.center.y);
             Vector2 size = new Vector2(detectWidth, bounds.size.y);
 
-            Collider2D[] leftBlocks = Physics2D.OverlapBoxAll(leftCenter, size, 0f, 1 << LayerMask.NameToLayer("Block"));
-            Collider2D[] rightBlocks = Physics2D.OverlapBoxAll(rightCenter, size, 0f, 1 << LayerMask.NameToLayer("Block"));
+            Collider2D[] leftBlocks = Physics2D.OverlapBoxAll(leftCenter, size, 0f,
+                                                              (1 << LayerMask.NameToLayer("Ground")) |
+                                                              (1 << LayerMask.NameToLayer("Brick")) |
+                                                              (1 << LayerMask.NameToLayer("Pipe")) |
+                                                              (1 << LayerMask.NameToLayer("RandomBox")));
+            Collider2D[] rightBlocks = Physics2D.OverlapBoxAll(rightCenter, size, 0f, 
+                                                               (1 << LayerMask.NameToLayer("Ground")) |
+                                                               (1 << LayerMask.NameToLayer("Brick")) |
+                                                               (1 << LayerMask.NameToLayer("Pipe")) |
+                                                               (1 << LayerMask.NameToLayer("RandomBox")));
 
             if (leftBlocks.Length != 0)
             {

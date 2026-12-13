@@ -1225,6 +1225,42 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8fccd4e2a74aa134f8c0957a3b00451a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SoundManager
+  bgmList:
+  - soundName: Stage_1
+    clip: {fileID: 8300000, guid: 62ecdbb0add34fb4fadd806eb79ab9f0, type: 3}
+    volume: 0.8
+  effectSFX:
+  - soundName: Mario_Jump
+    clip: {fileID: 8300000, guid: 95ae0b19c82762e42bc79d7025d29710, type: 3}
+    volume: 0.8
+  - soundName: Mario_Powerup
+    clip: {fileID: 8300000, guid: 7c1f247415e17cf40bcdb8431016bfbe, type: 3}
+    volume: 0.8
+  - soundName: Mario_Powerdown
+    clip: {fileID: 8300000, guid: a5f33a6be31feb24a97a3681bbaf04ec, type: 3}
+    volume: 0.8
+  - soundName: Mario_Death
+    clip: {fileID: 8300000, guid: 58835da1c68ca3f44a88c05a51beedd8, type: 3}
+    volume: 0.8
+  - soundName: Enemy_Stepped
+    clip: {fileID: 8300000, guid: e091a4c5194ab9748aa6f326ba270c47, type: 3}
+    volume: 0.8
+  - soundName: Enemy_Kicked
+    clip: {fileID: 8300000, guid: 96dc243b78d069843aa98036f6672e7a, type: 3}
+    volume: 0.8
+  - soundName: Clear_Sfx
+    clip: {fileID: 8300000, guid: edb3c46381ad26043be6551cbcf39cea, type: 3}
+    volume: 0.8
+  - soundName: Item_Spawn
+    clip: {fileID: 8300000, guid: 9579efec871ead34e934dc6da66a278f, type: 3}
+    volume: 0.8
+  - soundName: Fireball_spawned
+    clip: {fileID: 8300000, guid: a662679692464924092ac077f1e8aabd, type: 3}
+    volume: 0.8
+  - soundName: 
+    clip: {fileID: 0}
+    volume: 0
+  uiSFX: []
 --- !u!1 &1887551294
 GameObject:
   m_ObjectHideFlags: 0

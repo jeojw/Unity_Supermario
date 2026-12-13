@@ -6,16 +6,16 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
-    path: Assets/06. Scenes/Lobby.unity
+    path: Assets/06. Scenes/scLobby.unity
     guid: 97a7289f2dbd7224b82d9858ce441054
   - enabled: 1
-    path: Assets/06. Scenes/MarioUI.unity
+    path: Assets/06. Scenes/scMarioUI.unity
     guid: ba3fbab3b47115f418e4c1e6c9abdc22
   - enabled: 1
-    path: Assets/06. Scenes/Loading.unity
+    path: Assets/06. Scenes/scLoading.unity
     guid: 04ca0d23b9f6d8f48b29664b63d5c34d
   - enabled: 1
-    path: Assets/06. Scenes/Stage_1.unity
+    path: Assets/06. Scenes/scStage_1.unity
     guid: 8c9cfa26abfee488c85f1582747f6a02
   m_configObjects:
     com.unity.input.settings: {fileID: 11400000, guid: 724bc23130e5c0c44b23db1571091300, type: 2}

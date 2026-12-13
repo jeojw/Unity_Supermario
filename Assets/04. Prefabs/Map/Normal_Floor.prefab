@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 6891174395759220034}
   - component: {fileID: 6634313364109083441}
   - component: {fileID: 4450119579689996418}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: Normal_Floor
   m_TagString: Ground
   m_Icon: {fileID: 0}

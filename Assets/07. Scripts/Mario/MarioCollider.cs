@@ -7,8 +7,6 @@ public class MarioCollider : MonoBehaviour
     private bool _hitDetected = false;
     private BoxCollider2D headCollider;
     private BoxCollider2D stepCollider;
-    private BoxCollider2D leftSideCollider;
-    private BoxCollider2D rightSideCollider;
     private BoxCollider2D bodyCollider;
 
     private void Awake()
@@ -20,41 +18,16 @@ public class MarioCollider : MonoBehaviour
             {
                 headCollider = col;
             }
-            else if (col.CompareTag("StepCollider"))
-            {
-                stepCollider = col;
-            }
-            else if (col.CompareTag("LeftSideCollider"))
-            {
-                leftSideCollider = col;
-            }
-            else if (col.CompareTag("RightSideCollider"))
-            {
-                rightSideCollider = col;
-            }
         }
         bodyCollider = GetComponent<BoxCollider2D>();
     }
 
     private void OnCollisionEnter2D(Collision2D collision)
     {
-        if (MarioCtrl.Instance.IsDead)
+        if (MarioCtrl.Instance.IsDead ||
+            MarioCtrl.Instance.IsInvincible)
         {
             return;
-        }
-
-        if (collision.collider.CompareTag("Ground") ||
-            collision.collider.CompareTag("Brick") ||
-            collision.collider.CompareTag("RandomBox") ||
-            collision.collider.CompareTag("Stair") ||
-            collision.collider.CompareTag("Pipe"))
-        {
-            if (collision.otherCollider == stepCollider &&
-                collision.otherCollider != leftSideCollider &&
-                collision.otherCollider != rightSideCollider)
-            {
-                MarioCtrl.Instance.IsGrounded = true;
-            }
         }
 
         if (collision.collider.CompareTag("Enemy"))
@@ -72,7 +45,8 @@ public class MarioCollider : MonoBehaviour
 
     private void OnCollisionExit2D(Collision2D collision)
     {
-        if (MarioCtrl.Instance.IsDead)
+        if (MarioCtrl.Instance.IsDead ||
+            MarioCtrl.Instance.IsInvincible)
         {
             return;
         }
@@ -89,7 +63,7 @@ public class MarioCollider : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
-        if (MarioCtrl.Instance.IsInvincible || MarioCtrl.Instance.IsDead)
+        if (MarioCtrl.Instance.IsDead)
         {
             return;            
         }
@@ -130,16 +104,32 @@ public class MarioCollider : MonoBehaviour
     {
         SetCollider(bodyCollider, MarioColliderData.GiantBody);
         SetCollider(headCollider, MarioColliderData.GiantHead);
-        SetCollider(leftSideCollider, MarioColliderData.GiantLeftSide);
-        SetCollider(rightSideCollider, MarioColliderData.GiantRightSide);
     }
 
     public void ChangeToNormalCollider()
     {
         SetCollider(bodyCollider, MarioColliderData.NormalBody);
         SetCollider(headCollider, MarioColliderData.NormalHead);
-        SetCollider(leftSideCollider, MarioColliderData.NormalLeftSide);
-        SetCollider(rightSideCollider, MarioColliderData.NormalRightSide);
+    }
+
+    private void CheckGround()
+    {
+        if (MarioCtrl.Instance.IsDead ||
+            MarioCtrl.Instance.IsInvincible)
+        {
+            return;
+        }
+
+        Bounds bounds = bodyCollider.bounds;
+
+        Vector2 checkPos = new Vector2(bounds.center.x, bounds.min.y);
+        Vector2 checkSize = new Vector2(bounds.size.x * 0.2f, 0.01f);
+
+        MarioCtrl.Instance.IsGrounded = Physics2D.OverlapBox(checkPos, checkSize, 0f, 
+            (1 << LayerMask.NameToLayer("Ground")) |
+            (1 << LayerMask.NameToLayer("Brick")) |
+            (1 << LayerMask.NameToLayer("Pipe")) |
+            (1 << LayerMask.NameToLayer("RandomBox"))) != null;
     }
 
     private void FixedUpdate()
@@ -148,12 +138,12 @@ public class MarioCollider : MonoBehaviour
         {
             headCollider.enabled = false;
             stepCollider.enabled = false;
-            leftSideCollider.enabled = false;
-            rightSideCollider.enabled = false;
             bodyCollider.enabled = false;
         }
         else
         {
+            CheckGround();
+
             if (_stepDetected)
             {
                 MarioCtrl.Instance.IsStepped = true;

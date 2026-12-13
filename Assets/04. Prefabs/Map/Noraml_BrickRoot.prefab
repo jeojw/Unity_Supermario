@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 7477395476041673446}
   - component: {fileID: 2127289797249937574}
   - component: {fileID: 8373104131809766690}
-  m_Layer: 0
+  m_Layer: 15
   m_Name: Normal_Brick
   m_TagString: Brick
   m_Icon: {fileID: 0}

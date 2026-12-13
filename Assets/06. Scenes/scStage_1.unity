@@ -4740,6 +4740,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3790825723883707071, guid: d75a2de2511d5d0448468b98766e047a, type: 3}
+      propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 3836249072351806825, guid: d75a2de2511d5d0448468b98766e047a, type: 3}
       propertyPath: m_Name
       value: Mario
