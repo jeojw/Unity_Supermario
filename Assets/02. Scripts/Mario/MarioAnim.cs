@@ -6,7 +6,8 @@ public class MarioAnim : MonoBehaviour
     private Animator marioAnim;
     public event Action OnFinishedGiant;
     public event Action OnFinishedNormal;
-
+    public event Action OnMarioDead;
+   
     private void Awake()
     {
         marioAnim = GetComponent<Animator>();
@@ -83,5 +84,10 @@ public class MarioAnim : MonoBehaviour
     public void PlayAttackFinished()
     {
         marioAnim.SetTrigger("AttackFinished");
+    }
+
+    public void DeathAnimFinished()
+    {
+        OnMarioDead?.Invoke();
     }
 }

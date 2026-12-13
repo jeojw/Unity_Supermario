@@ -28,6 +28,8 @@ public class GameManager : MonoBehaviour
     }
     private int _timer = 400;
 
+    private bool _isResetting = false;
+
     private void Awake()
     {
         if (Instance != null && Instance != this)
@@ -39,8 +41,20 @@ public class GameManager : MonoBehaviour
         Instance = this;
     }
 
+    private void OnEnable()
+    {
+        MarioCtrl.OnMarioDead += RetryStage;
+    }
+
+    private void OnDisable()
+    {
+        MarioCtrl.OnMarioDead -= RetryStage;
+    }
+
     public void InitStage()
     {
+        _isResetting = false;
+
         StopCoroutine("Timer");
 
         _timer = 400;
@@ -52,6 +66,19 @@ public class GameManager : MonoBehaviour
         UIManager.Instance.UpdateLifes(_life);
 
         StartCoroutine("Timer");
+    }
+
+    public void RetryStage()
+    {
+        if (_isResetting)
+        {
+            return;
+        }
+
+        _isResetting = true;
+        MunusLife();
+
+        SceneManager.LoadScene(_life > 0 ? "Loading" : "Lobby");
     }
 
     public void ResetStage()
@@ -92,11 +119,5 @@ public class GameManager : MonoBehaviour
             _timer--;
             UIManager.Instance.UpdateTimer(_timer);
         }
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        
     }
 }

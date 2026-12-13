@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 public class MarioCtrl : MonoBehaviour
@@ -82,6 +83,7 @@ public class MarioCtrl : MonoBehaviour
 
     private Rigidbody2D marioRigidbody;
     private MarioAnim marioAnim;
+    public static event Action OnMarioDead;
     private SpriteRenderer spriteRenderer;
     private MarioCollider marioCollider;
 
@@ -113,7 +115,7 @@ public class MarioCtrl : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        _curType = MarioType.FLOWER;
+        _curType = MarioType.NORMAL;
         cameraWidth = Camera.main.orthographicSize * 2f * Camera.main.aspect;
         limitWidth = -cameraWidth / 2;
     }
@@ -131,12 +133,14 @@ public class MarioCtrl : MonoBehaviour
     {
         marioAnim.OnFinishedGiant += FinishedGiant;
         marioAnim.OnFinishedNormal += FinishedNormal;
+        marioAnim.OnMarioDead += FinishedDeath;
     }
 
     private void OnDisable()
     {
         marioAnim.OnFinishedGiant -= FinishedGiant;
         marioAnim.OnFinishedNormal -= FinishedNormal;
+        marioAnim.OnMarioDead -= FinishedDeath;
     }
 
     private void FinishedNormal()
@@ -176,6 +180,11 @@ public class MarioCtrl : MonoBehaviour
     {
         marioAnim.PlayChangeToFlower();
         _curType = MarioType.FLOWER;
+    }
+
+    public void FinishedDeath()
+    {
+        OnMarioDead?.Invoke();
     }
 
     public void ClearStage()
@@ -258,15 +267,19 @@ public class MarioCtrl : MonoBehaviour
 
         else if (_isDead)
         {
-            marioAnim.PlayDeath();
+            if (!_playDeathAnim)
+            {
+                _playDeathAnim = true;
+                marioAnim.PlayDeath();
+            }
+
+            return;
         }
 
         if (_isClear)
         {
             marioAnim.PlayClear(_curType);
         }
-
-        //Debug.Log(_curType);
     }
 
     private void FixedUpdate()
@@ -274,12 +287,6 @@ public class MarioCtrl : MonoBehaviour
         if (!_canMove || _isDead)
         {
             marioRigidbody.linearVelocity = Vector2.zero;
-
-            if (_isDead && !_playDeathAnim)
-            {
-                marioRigidbody.mass = 1f;
-                _playDeathAnim = true;
-            }
         }
         else
         {
