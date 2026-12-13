@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: f05bfd4e211d4de41be8929dc12633cd
+guid: 1d6a709207538bc4782b2352806bf71a
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -7424826988946825498
-    second: gross_03_0
+      213: -4408257023888834659
+    second: Mountain_01_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -122,17 +122,43 @@ TextureImporter:
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WindowsStoreApps
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: gross_03_0
+      name: Mountain_01_0
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 64
-        height: 16
+        width: 80
+        height: 48
       alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -141,8 +167,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 6ee57152137b5f890800000000000000
-      internalID: -7424826988946825498
+      spriteID: d9f3c7cb799b2d2c0800000000000000
+      internalID: -4408257023888834659
       vertices: []
       indices: 
       edges: []
@@ -151,7 +177,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 60a97e63b865d7a49a04468c9795b48b
+    spriteID: 0d3dbab747bcbce43aa681141c26d47d
     internalID: 0
     vertices: []
     indices: 
@@ -161,7 +187,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      gross_03_0: -7424826988946825498
+      Mountain_01_0: -4408257023888834659
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

@@ -52,12 +52,12 @@ public class UIManager : MonoBehaviour
 
     public void ResetStage()
     {
-        WorldText.text = $"World\n1-1";
+        WorldText.text = $"World\n1-1"; 
     }
 
-    public void UpdateStage(int mainStage, int subStage)
+    public void UpdateStage((int world, int stage) curStage)
     {
-        WorldText.text = $"World\n{mainStage}-{subStage}";
+        WorldText.text = $"World\n{curStage.world}-{curStage.stage}";
     }
 
     public void ResetTimer()

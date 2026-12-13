@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -6,10 +7,25 @@ public class GameManager : MonoBehaviour
 {
     public static GameManager Instance { get; private set; }
     private int _score = 0;
+    public int Score
+    {
+        get { return _score; }
+    }
     private int _coin = 0;
-    private int _mainStage = 1;
-    private int _subStage = 1;
+    public int Coin
+    {
+        get { return _coin; }
+    }
+    private (int world, int stage) _curStage = (1, 1);
+    public (int world, int stage) CurStage
+    {
+        get { return _curStage; }
+    }
     private int _life = 3;
+    public int Life
+    {
+        get { return _life; }
+    }
     private int _timer = 400;
 
     private void Awake()
@@ -22,17 +38,6 @@ public class GameManager : MonoBehaviour
 
         Instance = this;
     }
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        UIManager.Instance.ResetScore();
-        UIManager.Instance.ResetCoins();
-        UIManager.Instance.ResetTimer();
-        UIManager.Instance.ResetStage();
-        UIManager.Instance.ResetLifes();
-
-        StartCoroutine("Timer");
-    }
 
     public void InitStage()
     {
@@ -43,7 +48,7 @@ public class GameManager : MonoBehaviour
         UIManager.Instance.UpdateScore(_score);
         UIManager.Instance.UpdateCoins(_coin);
         UIManager.Instance.UpdateTimer(_timer);
-        UIManager.Instance.UpdateStage(_mainStage, _subStage);
+        UIManager.Instance.UpdateStage(_curStage);
         UIManager.Instance.UpdateLifes(_life);
 
         StartCoroutine("Timer");

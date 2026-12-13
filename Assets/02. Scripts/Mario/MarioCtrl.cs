@@ -228,7 +228,6 @@ public class MarioCtrl : MonoBehaviour
 
             _isRun = (h != 0 && (Input.GetKey(KeyCode.RightControl) || Input.GetKey(KeyCode.LeftControl)));
 
-            Debug.Log(_canAttack);
             if (_curType == MarioType.FLOWER)
             {
                 if (_canAttack)
