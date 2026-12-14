@@ -4,12 +4,14 @@ using UnityEngine;
 public abstract class Block : MonoBehaviour
 {
     protected Animator blockAnim;
-    protected BoxCollider2D blockCol;  
+    protected BoxCollider2D blockCol;
+    protected AudioSource audioSoure;
 
     protected virtual void Awake()
     {
         blockAnim = GetComponent<Animator>();
         blockCol = GetComponent<BoxCollider2D>();
+        audioSoure = GetComponent<AudioSource>();
     }
 
     protected virtual void OnCollisionEnter2D(Collision2D collision)

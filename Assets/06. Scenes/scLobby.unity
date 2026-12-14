@@ -1179,6 +1179,7 @@ GameObject:
   - component: {fileID: 1568961021}
   - component: {fileID: 1568961022}
   - component: {fileID: 1568961023}
+  - component: {fileID: 1568961024}
   m_Layer: 0
   m_Name: Sound Manager
   m_TagString: Untagged
@@ -1226,41 +1227,55 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SoundManager
   bgmList:
-  - soundName: Stage_1
+  - type: 0
     clip: {fileID: 8300000, guid: 62ecdbb0add34fb4fadd806eb79ab9f0, type: 3}
     volume: 0.8
   effectSFX:
-  - soundName: Mario_Jump
-    clip: {fileID: 8300000, guid: 95ae0b19c82762e42bc79d7025d29710, type: 3}
-    volume: 0.8
-  - soundName: Mario_Powerup
+  - type: 2
     clip: {fileID: 8300000, guid: 7c1f247415e17cf40bcdb8431016bfbe, type: 3}
     volume: 0.8
-  - soundName: Mario_Powerdown
+  - type: 3
     clip: {fileID: 8300000, guid: a5f33a6be31feb24a97a3681bbaf04ec, type: 3}
     volume: 0.8
-  - soundName: Mario_Death
+  - type: 4
     clip: {fileID: 8300000, guid: 58835da1c68ca3f44a88c05a51beedd8, type: 3}
-    volume: 0.8
-  - soundName: Enemy_Stepped
+    volume: 0.486
+  - type: 5
     clip: {fileID: 8300000, guid: e091a4c5194ab9748aa6f326ba270c47, type: 3}
     volume: 0.8
-  - soundName: Enemy_Kicked
+  - type: 6
     clip: {fileID: 8300000, guid: 96dc243b78d069843aa98036f6672e7a, type: 3}
     volume: 0.8
-  - soundName: Clear_Sfx
+  - type: 8
     clip: {fileID: 8300000, guid: edb3c46381ad26043be6551cbcf39cea, type: 3}
     volume: 0.8
-  - soundName: Item_Spawn
+  - type: 9
     clip: {fileID: 8300000, guid: 9579efec871ead34e934dc6da66a278f, type: 3}
     volume: 0.8
-  - soundName: Fireball_spawned
+  - type: 7
+    clip: {fileID: 8300000, guid: 5ceaf9f2a7f765b43ad4331e9b814f4d, type: 3}
+    volume: 0.8
+  - type: 12
     clip: {fileID: 8300000, guid: a662679692464924092ac077f1e8aabd, type: 3}
     volume: 0.8
-  - soundName: 
-    clip: {fileID: 0}
-    volume: 0
+  - type: 1
+    clip: {fileID: 8300000, guid: 95ae0b19c82762e42bc79d7025d29710, type: 3}
+    volume: 0.8
+  - type: 10
+    clip: {fileID: 8300000, guid: 019aec31d35161b4085dbb371850fa9e, type: 3}
+    volume: 0.8
+  - type: 11
+    clip: {fileID: 8300000, guid: 27e6ec04ac31c2049a3e4ae108b0bf12, type: 3}
+    volume: 0.8
   uiSFX: []
+--- !u!81 &1568961024
+AudioListener:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1568961020}
+  m_Enabled: 1
 --- !u!1 &1887551294
 GameObject:
   m_ObjectHideFlags: 0

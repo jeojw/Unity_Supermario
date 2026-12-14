@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 8ecb23bfef4ccab4bb0db7180a424109
+guid: 1a66dee549dcaeb45b37ae0a6442c6e2
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -8846591967633947967
-    second: Flag_Body_0
+      213: -7755810991384656736
+    second: Score_Effect_100_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -37,7 +37,7 @@ TextureImporter:
   maxTextureSize: 2048
   textureSettings:
     serializedVersion: 2
-    filterMode: 1
+    filterMode: 0
     aniso: 1
     mipBias: 0
     wrapU: 1
@@ -48,7 +48,7 @@ TextureImporter:
   compressionQuality: 50
   spriteMode: 2
   spriteExtrude: 1
-  spriteMeshType: 0
+  spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
   spritePixelsToUnits: 100
@@ -75,7 +75,7 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 0
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -126,14 +126,14 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Flag_Body_0
+      name: Score_Effect_100_0
       rect:
         serializedVersion: 2
         x: 0
         y: 0
         width: 16
-        height: 16
-      alignment: 6
+        height: 8
+      alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
@@ -141,8 +141,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 1c2ca580a779a3580800000000000000
-      internalID: -8846591967633947967
+      spriteID: 0a48271def2dd5490800000000000000
+      internalID: -7755810991384656736
       vertices: []
       indices: 
       edges: []
@@ -151,7 +151,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 3c1b2a7d1ae976e4090a527367456796
+    spriteID: 
     internalID: 0
     vertices: []
     indices: 
@@ -161,7 +161,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Flag_Body_0: -8846591967633947967
+      Score_Effect_100_0: -7755810991384656736
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

@@ -47,10 +47,10 @@ public class Fireball : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
-        if (collision.transform.CompareTag("Ground") ||
-            collision.transform.CompareTag("Stair") ||
+        if (collision.transform.CompareTag("Stair") ||
             collision.transform.CompareTag("Brick") ||
-            collision.transform.CompareTag("RandomBox"))
+            collision.transform.CompareTag("RandomBox") ||
+            collision.transform.CompareTag("Enemy"))
         {
             _isCollision = true;
             fireballAnim.PlayFireballBomb();

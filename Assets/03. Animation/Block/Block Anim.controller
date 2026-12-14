@@ -395,7 +395,7 @@ AnimatorController:
     m_DefaultInt: 0
     m_DefaultBool: 0
     m_Controller: {fileID: 9100000}
-  - m_Name: Brick_Broken
+  - m_Name: Brick_Break
     m_Type: 9
     m_DefaultFloat: 0
     m_DefaultInt: 0
@@ -480,7 +480,7 @@ AnimatorStateTransition:
   m_Name: 
   m_Conditions:
   - m_ConditionMode: 1
-    m_ConditionEvent: Brick_Broken
+    m_ConditionEvent: Brick_Break
     m_EventTreshold: 0
   m_DstStateMachine: {fileID: 0}
   m_DstState: {fileID: 8874994985836410717}

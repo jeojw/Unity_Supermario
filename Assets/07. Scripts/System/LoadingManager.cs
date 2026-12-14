@@ -27,12 +27,13 @@ public class LoadingManager : MonoBehaviour
 
         yield return new WaitForSeconds(1.0f);
 
-        yield return SceneManager.LoadSceneAsync("MarioUI", LoadSceneMode.Additive);
+        yield return SceneManager.LoadSceneAsync("scStage_1", LoadSceneMode.Additive);
 
-        yield return SceneManager.LoadSceneAsync("Stage_1", LoadSceneMode.Additive);
+        yield return SceneManager.LoadSceneAsync("scMarioUI", LoadSceneMode.Additive);
 
-        SceneManager.SetActiveScene(SceneManager.GetSceneByName("Stage_1"));
+        SceneManager.SetActiveScene(SceneManager.GetSceneByName("scStage_1"));
 
+        GameManager.Instance.StartBGM();
         GameManager.Instance.InitStage();
 
         foreach (GameObject obj in loadingUIs)
@@ -40,6 +41,6 @@ public class LoadingManager : MonoBehaviour
             obj.SetActive(false);
         }
 
-        SceneManager.UnloadSceneAsync("Loading");
+        SceneManager.UnloadSceneAsync("scLoading");
     }
 }

@@ -8,6 +8,8 @@ public class RandomBox : Block
     private GameObject flowerPrefab;
     private BlockAnim blockAnimEvent;
 
+    private bool _isConversioned = false;
+
     protected override void Awake()
     {
         base.Awake();
@@ -28,6 +30,15 @@ public class RandomBox : Block
     protected override void OnHit()
     {
         blockAnim.SetTrigger("RandomBox_Collision");
+        if (!_isConversioned)
+        {
+            SoundManager.Instance.PlayEffectSFX(audioSoure, SoundDataType.SFX.ITEM_SPAWN);
+            _isConversioned = true;
+        }
+        else
+        {
+            SoundManager.Instance.PlayEffectSFX(audioSoure, SoundDataType.SFX.BLOCK_COLLISION);
+        }
 
         HitEnemy();
     }

@@ -30,6 +30,8 @@ public class GameManager : MonoBehaviour
 
     private bool _isResetting = false;
 
+    private AudioSource audioSource;
+
     private void Awake()
     {
         if (Instance != null && Instance != this)
@@ -39,8 +41,9 @@ public class GameManager : MonoBehaviour
         }
 
         Instance = this;
-    }
 
+        audioSource = GetComponent<AudioSource>();
+    }
     private void OnEnable()
     {
         MarioCtrl.OnMarioDead += RetryStage;
@@ -49,6 +52,22 @@ public class GameManager : MonoBehaviour
     private void OnDisable()
     {
         MarioCtrl.OnMarioDead -= RetryStage;
+    }
+
+    public void StartBGM()
+    {
+        if (SoundManager.Instance != null)
+        {
+            SoundManager.Instance.PlayBGM(audioSource, SoundDataType.SFX.STAGE_1);
+        }
+    }
+
+    public void StopBGM()
+    {
+        if (SoundManager.Instance != null)
+        {
+            SoundManager.Instance.StopBGM(audioSource);
+        }
     }
 
     public void InitStage()
@@ -78,7 +97,7 @@ public class GameManager : MonoBehaviour
         _isResetting = true;
         MunusLife();
 
-        SceneManager.LoadScene(_life > 0 ? "Loading" : "Lobby");
+        SceneManager.LoadScene(_life > 0 ? "scLoading" : "scLobby");
     }
 
     public void ResetStage()

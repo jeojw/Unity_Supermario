@@ -9,10 +9,11 @@ public class MarioCtrl : MonoBehaviour
     [SerializeField]
     private GameObject fireball;
     private Transform shootTransform;
+    private AudioSource audioSource;
     private float _walkForce = 7.5f;
     private float _runForce = 15f;
-    private float _jumpForce = 2f;
-    private float _stepForce = 3f;
+    private float _jumpForce = 3f;
+    private float _stepForce = 6f;
     private float _maxWalkSpeed = 3f;
     private float _maxRunSpeed = 5f;
     private float _maxJumpSpeed = 6f;
@@ -60,6 +61,10 @@ public class MarioCtrl : MonoBehaviour
         set { _isGrounded = value; }
     }
     private bool _isJump = false;
+    private float _jumpInterval = 0.08f;
+    private float _jumpTimer = 0.0f;
+    private int _jumpStack = 0;
+    private bool _jumpPressed = false;
     private bool _isStepped = false;
     public bool IsStepped
     {
@@ -75,7 +80,12 @@ public class MarioCtrl : MonoBehaviour
 
     private float cameraWidth;
     private float limitWidth;
-   
+
+    private bool _isGetFlag = false;
+    public bool IsGetFlag
+    {
+        set { _isGetFlag = value; }
+    }
     private bool _isClear = false;
 
     public enum MarioType
@@ -114,6 +124,7 @@ public class MarioCtrl : MonoBehaviour
         marioRigidbody = GetComponent<Rigidbody2D>();
         marioAnim = GetComponentInChildren<MarioAnim>();
         spriteRenderer = GetComponentInChildren<SpriteRenderer>();
+        audioSource = GetComponent<AudioSource>();
         marioCollider = GetComponent<MarioCollider>();
         shootTransform = GameObject.FindWithTag("ShootPos").transform;
     }
@@ -125,24 +136,6 @@ public class MarioCtrl : MonoBehaviour
             Instance = null;
         }
     }
-
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        _curType = MarioType.NORMAL;
-        cameraWidth = Camera.main.orthographicSize * 2f * Camera.main.aspect;
-        limitWidth = -cameraWidth / 2;
-    }
-
-    private void Flip()
-    {
-        _isRight = !_isRight;
-
-        Vector3 theScale = transform.localScale;
-        theScale.x *= -1;
-        transform.localScale = theScale;
-    }
-
     private void OnEnable()
     {
         marioAnim.OnFinishedGiant += FinishedGiant;
@@ -157,12 +150,28 @@ public class MarioCtrl : MonoBehaviour
         marioAnim.OnMarioDead -= FinishedDeath;
     }
 
+    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    void Start()
+    {
+        _curType = MarioType.FLOWER;
+        cameraWidth = Camera.main.orthographicSize * 2f * Camera.main.aspect;
+        limitWidth = -cameraWidth / 2;
+    }
+
+    private void Flip()
+    {
+        _isRight = !_isRight;
+
+        Vector3 theScale = transform.localScale;
+        theScale.x *= -1;
+        transform.localScale = theScale;
+    }
+
     private void FinishedNormal()
     {
         _canMove = true;
         _curType = MarioType.NORMAL;
 
-        marioCollider.ChangeToNormalCollider();
         _startInvincible = Time.time;
     }
 
@@ -170,6 +179,8 @@ public class MarioCtrl : MonoBehaviour
     {
         _canMove = false;
         _isInvincible = true;
+        marioCollider.ChangeToNormalCollider();
+        SoundManager.Instance.PlayEffectSFX(audioSource, SoundDataType.SFX.POWERDOWN);
 
         marioAnim.PlayChangeToNormal();
     }
@@ -179,8 +190,6 @@ public class MarioCtrl : MonoBehaviour
         _canMove = true;
         _isInvincible = false;
         _curType = MarioType.GIANT;
-
-        marioCollider.ChangeToGiantCollider();
     }
 
     public void ChangeToGiant()
@@ -188,11 +197,16 @@ public class MarioCtrl : MonoBehaviour
         _canMove = false;
         _isInvincible = true;
 
+        marioCollider.ChangeToGiantCollider();
+        SoundManager.Instance.PlayEffectSFX(audioSource, SoundDataType.SFX.POWERUP);
+
         marioAnim.PlayChangeToGiant();
     }
 
     public void ChangeToFlower()
     {
+        SoundManager.Instance.PlayEffectSFX(audioSource, SoundDataType.SFX.POWERUP);
+
         marioAnim.PlayChangeToFlower();
         _curType = MarioType.FLOWER;
     }
@@ -225,15 +239,18 @@ public class MarioCtrl : MonoBehaviour
                 marioAnim.SetMove(Mathf.Abs(h));
             }
 
-            if (_isGrounded && Input.GetButton("Jump"))
+            if (_isGrounded && Input.GetButton("Jump") && !_jumpPressed)
             {
                 _isJump = true;
+                _jumpPressed = true;
                 marioAnim.SetAnimTrigger("Jump");
+                SoundManager.Instance.PlayEffectSFX(audioSource, SoundDataType.SFX.JUMP);
             }
 
             else if (!_isGrounded && Input.GetButtonUp("Jump"))
             {
                 _isJump = false;
+                _jumpPressed = false;
             }
 
             if ((marioRigidbody.linearVelocity.x > 0 && h < 0) ||
@@ -259,6 +276,7 @@ public class MarioCtrl : MonoBehaviour
                     if (Input.GetKeyDown(KeyCode.X) && !_isCrouch)
                     {
                         _canAttack = false;
+                        SoundManager.Instance.PlayEffectSFX(audioSource, SoundDataType.SFX.FIREBALL_SPAWN);
                         marioAnim.PlayAttack();
                         GameObject ball = Instantiate(fireball, shootTransform.position, Quaternion.identity);
                         ball.GetComponent<Fireball>().IsRight = _isRight;
@@ -304,9 +322,12 @@ public class MarioCtrl : MonoBehaviour
 
         Physics2D.IgnoreLayerCollision(LayerMask.NameToLayer("Player"), LayerMask.NameToLayer("Enemy"), _isInvincible);
 
-        if (_isClear)
+        if (_isGetFlag)
         {
+            GameManager.Instance.StopBGM();
+            SoundManager.Instance.PlayEffectSFX(audioSource, SoundDataType.SFX.FLAG_GET);
             marioAnim.PlayClear(_curType);
+            _isGetFlag = false;
         }
     }
 
@@ -357,12 +378,25 @@ public class MarioCtrl : MonoBehaviour
 
             if (_isJump)
             {
-                marioRigidbody.AddForce(Vector2.up * _jumpForce, ForceMode2D.Impulse);
+                _jumpTimer += Time.fixedDeltaTime;
+
+                if (_jumpTimer >= _jumpInterval)
+                {
+                    marioRigidbody.AddForce(Vector2.up * _jumpForce, ForceMode2D.Impulse);
+                    _jumpTimer = 0.0f;
+                    _jumpStack++;
+                }
+            }
+            else
+            {
+                _jumpTimer = _jumpInterval;
+                _jumpStack = 0;
             }
 
-            if (marioRigidbody.linearVelocity.y >= _maxJumpSpeed)
+            if (_jumpStack >= 3)
             {
                 _isJump = false;
+                _jumpStack = 0;
             }
 
             if (_isStepped)

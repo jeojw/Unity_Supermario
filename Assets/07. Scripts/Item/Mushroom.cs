@@ -30,14 +30,13 @@ public class Mushroom : Item
         if (_canMove)
         {
             mushroomRb.bodyType = RigidbodyType2D.Dynamic;
-            mushroomRb.linearVelocity = new Vector2(_isRight ? _moveSpeed : -_moveSpeed, mushroomRb.linearVelocity.y);
-
+   
             Bounds bounds = itemCollider.bounds;
             float detectWidth = 0.1f;
 
             Vector2 leftCenter = new Vector2(bounds.min.x - detectWidth * 0.5f, bounds.center.y);
             Vector2 rightCenter = new Vector2(bounds.max.x + detectWidth * 0.5f, bounds.center.y);
-            Vector2 size = new Vector2(detectWidth, bounds.size.y);
+            Vector2 size = new Vector2(detectWidth, bounds.size.y * 0.8f);
 
             Collider2D[] leftBlocks = Physics2D.OverlapBoxAll(leftCenter, size, 0f,
                                                               (1 << LayerMask.NameToLayer("Ground")) |
@@ -58,6 +57,8 @@ public class Mushroom : Item
             {
                 _isRight = false;
             }
+
+            mushroomRb.linearVelocity = new Vector2(_isRight ? _moveSpeed : -_moveSpeed, mushroomRb.linearVelocity.y);
         }
     }
 }

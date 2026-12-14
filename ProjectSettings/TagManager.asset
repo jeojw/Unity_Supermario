@@ -23,6 +23,7 @@ TagManager:
   - BottomCollider
   - FlagBanner
   - CastleCollider
+  - BodyCollider
   layers:
   - Default
   - TransparentFX

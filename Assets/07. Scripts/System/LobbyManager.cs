@@ -18,7 +18,7 @@ public class LobbyManager : MonoBehaviour
 
     public void StartGame()
     {
-        SceneManager.LoadScene("Loading");
+        SceneManager.LoadScene("scLoading");
     }
 
     public void SetSettings()

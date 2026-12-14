@@ -4,7 +4,7 @@ using UnityEngine;
 [Serializable]
 public class SoundInfo
 {
-    public string soundName;
+    public SoundDataType.SFX type;
     public AudioClip clip;
 
     [Range(0f, 1f)]

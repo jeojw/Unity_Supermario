@@ -11,8 +11,7 @@ public class Flag : Block
     }
     protected override void OnCollisionEnter2D(Collision2D collision)
     {
-        if (collision.collider.CompareTag("LeftSideCollider") ||
-            collision.collider.CompareTag("RightSideCollider"))
+        if (collision.collider.CompareTag("BodyCollider"))
         {
             blockAnim.SetTrigger("Flag");
             MarioCtrl.Instance.ClearStage();

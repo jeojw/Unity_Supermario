@@ -28,10 +28,12 @@ public abstract class Enemy : MonoBehaviour
     protected bool detectCamera = false;
 
     protected Rigidbody2D enemyRb;
+    protected AudioSource audioSource;
     protected EnemyAnim enemyAnim;
     protected void Awake()
     {
         enemyRb = GetComponent<Rigidbody2D>();
+        audioSource = GetComponent<AudioSource>();
         enemyAnim = GetComponentInChildren<EnemyAnim>();
     }
 
@@ -54,11 +56,15 @@ public abstract class Enemy : MonoBehaviour
             enemyAnim.SetMove(0.0f);
             if (_stepped)
             {
+                SoundManager.Instance.PlayEffectSFX(audioSource, SoundDataType.SFX.ENEMY_STEPPED);
                 enemyAnim.PlayDeathAnimStepped();
+                _stepped = false;
             }
             else if (_collisioned)
             {
+                SoundManager.Instance.PlayEffectSFX(audioSource, SoundDataType.SFX.ENEMY_KICKED);
                 enemyAnim.PlayDeathAnimCollisioned();
+                _collisioned = false;
             }
         }
     }
