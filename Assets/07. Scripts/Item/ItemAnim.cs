@@ -14,6 +14,14 @@ public class ItemAnim : MonoBehaviour
 
     public void InitFinished()
     {
+        if (this.transform.root.CompareTag("Flower"))
+        {
+            itemAnim.SetTrigger("Flower_Inited");
+        }
+        else if (this.transform.root.CompareTag("Star"))
+        {
+            itemAnim.SetTrigger("Star_Inited");
+        }
         item.EnableCollider();
     }
 

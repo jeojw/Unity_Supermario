@@ -6,6 +6,8 @@ public class RandomBox : Block
     private GameObject mushroomPrefab;
     [SerializeField]
     private GameObject flowerPrefab;
+    [SerializeField]
+    private GameObject coinPrefab;
     private BlockAnim blockAnimEvent;
 
     private bool _isConversioned = false;
@@ -45,7 +47,23 @@ public class RandomBox : Block
 
     private void StartSpawnItem()
     {
-        GameObject spawnedItem = Instantiate(mushroomPrefab, transform.position, Quaternion.identity);
-        spawnedItem.GetComponent<Item>().IsSpawn = true;
+        GameObject spawnedItem;
+        if (mushroomPrefab != null && flowerPrefab != null)
+        {
+            if (MarioCtrl.Instance.CurType == MarioCtrl.MarioType.NORMAL)
+            {
+                spawnedItem = Instantiate(mushroomPrefab, transform.position, Quaternion.identity);
+            }
+            else
+            {
+                spawnedItem = Instantiate(flowerPrefab, transform.position, Quaternion.identity);
+            }
+            spawnedItem.GetComponent<Item>().IsSpawn = true;
+        }
+        else
+        {
+            spawnedItem = Instantiate(coinPrefab, transform.position + new Vector3(0, 0.64f, 0), Quaternion.identity);
+            spawnedItem.GetComponent<Item>().IsSpawn = true;
+        }
     }
 }

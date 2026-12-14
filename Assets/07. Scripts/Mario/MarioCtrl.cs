@@ -153,7 +153,7 @@ public class MarioCtrl : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        _curType = MarioType.FLOWER;
+        _curType = MarioType.NORMAL;
         cameraWidth = Camera.main.orthographicSize * 2f * Camera.main.aspect;
         limitWidth = -cameraWidth / 2;
     }
