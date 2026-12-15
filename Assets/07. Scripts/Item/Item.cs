@@ -20,7 +20,8 @@ public abstract class Item : MonoBehaviour
     }
     private void OnTriggerEnter2D(Collider2D collision)
     {
-        if (collision.transform.CompareTag("Player"))
+        if (collision.transform.CompareTag("Player") ||
+            collision.transform.CompareTag("KillArea"))
         {
             Destroy(this.gameObject);
         }

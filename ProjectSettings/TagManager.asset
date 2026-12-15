@@ -25,6 +25,7 @@ TagManager:
   - CastleCollider
   - BodyCollider
   - HiddenBlock
+  - 1UP
   layers:
   - Default
   - TransparentFX

@@ -5,7 +5,7 @@ public class Mushroom : Item
     private bool _isRight = true;
     private float _moveSpeed = 2f;
     
-    Rigidbody2D mushroomRb;
+    private Rigidbody2D mushroomRb;
     protected override void Awake()
     {
         base.Awake();

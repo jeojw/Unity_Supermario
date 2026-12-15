@@ -216,6 +216,12 @@ public class MarioCtrl : MonoBehaviour
         OnMarioDead?.Invoke();
     }
 
+    public void AddLife()
+    {
+        SoundManager.Instance.PlayEffectSFX(audioSource, SoundDataType.SFX.GETLIFE);
+        GameManager.Instance.AddLife();
+    }
+
     public void ClearStage()
     {
         _isClear = true;

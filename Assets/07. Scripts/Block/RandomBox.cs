@@ -7,10 +7,10 @@ public class RandomBox : Block
     [SerializeField]
     private GameObject flowerPrefab;
     [SerializeField]
-    private GameObject coinPrefab;
-    private BlockAnim blockAnimEvent;
+    protected GameObject coinPrefab;
+    protected BlockAnim blockAnimEvent;
 
-    private bool _isConversioned = false;
+    protected bool _isConversioned = false;
 
     protected override void Awake()
     {
@@ -19,12 +19,12 @@ public class RandomBox : Block
         blockAnimEvent = GetComponentInChildren<BlockAnim>();
     }
 
-    private void OnEnable()
+    protected void OnEnable()
     {
         blockAnimEvent.OnSpawnItem += StartSpawnItem;
     }
 
-    private void OnDisable()
+    protected void OnDisable()
     {
         blockAnimEvent.OnSpawnItem -= StartSpawnItem;
     }
@@ -34,7 +34,14 @@ public class RandomBox : Block
         blockAnim.SetTrigger("RandomBox_Collision");
         if (!_isConversioned)
         {
-            SoundManager.Instance.PlayEffectSFX(audioSoure, SoundDataType.SFX.ITEM_SPAWN);
+            if (flowerPrefab != null && mushroomPrefab != null)
+            {
+                SoundManager.Instance.PlayEffectSFX(audioSoure, SoundDataType.SFX.ITEM_SPAWN);
+            }
+            else
+            {
+                SoundManager.Instance.PlayEffectSFX(audioSoure, SoundDataType.SFX.COIN_SPAWN);
+            }
             _isConversioned = true;
         }
         else
@@ -45,7 +52,7 @@ public class RandomBox : Block
         HitEnemy();
     }
 
-    private void StartSpawnItem()
+    protected virtual void StartSpawnItem()
     {
         GameObject spawnedItem;
         if (mushroomPrefab != null && flowerPrefab != null)

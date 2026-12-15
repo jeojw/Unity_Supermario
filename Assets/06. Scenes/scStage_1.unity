@@ -886,6 +886,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Hidden_Block_Root_1UP
       objectReference: {fileID: 0}
+    - target: {fileID: 8966889816919916583, guid: 10a2662f4e5a59d4fb413c083a5b0149, type: 3}
+      propertyPath: oneUpPrefab
+      value: 
+      objectReference: {fileID: 5659447043453851239, guid: b21e1a379e2af0e48927787718763090, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

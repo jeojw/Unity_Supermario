@@ -1,40 +1,25 @@
 using UnityEngine;
 
-public class HiddenBlock : Block
+public class HiddenBlock : RandomBox
 {
     [SerializeField]
     private GameObject starPrefab;
     [SerializeField]
     private GameObject oneUpPrefab;
-    [SerializeField]
-    private GameObject coinPrefab;
-    private BlockAnim blockAnimEvent;
-
-    private bool _isConversioned = false;
-
-    protected override void Awake()
-    {
-        base.Awake();
-
-        blockAnimEvent = GetComponentInChildren<BlockAnim>();
-    }
-
-    private void OnEnable()
-    {
-        blockAnimEvent.OnSpawnItem += StartSpawnItem;
-    }
-
-    private void OnDisable()
-    {
-        blockAnimEvent.OnSpawnItem -= StartSpawnItem;
-    }
 
     protected override void OnHit()
     {
-        blockAnim.SetTrigger("RandomBox_Collision");
+        blockAnim.SetTrigger("Hidden_Block");
         if (!_isConversioned)
         {
-            SoundManager.Instance.PlayEffectSFX(audioSoure, SoundDataType.SFX.ITEM_SPAWN);
+            if (starPrefab != null || oneUpPrefab != null)
+            {
+                SoundManager.Instance.PlayEffectSFX(audioSoure, SoundDataType.SFX.ITEM_SPAWN);
+            }
+            else
+            {
+               SoundManager.Instance.PlayEffectSFX(audioSoure, SoundDataType.SFX.COIN_SPAWN);
+            }
             _isConversioned = true;
         }
         else
@@ -45,12 +30,17 @@ public class HiddenBlock : Block
         HitEnemy();
     }
 
-    private void StartSpawnItem()
+    protected override void StartSpawnItem()
     {
         GameObject spawnedItem;
         if (starPrefab != null)
         {
             spawnedItem = Instantiate(starPrefab, transform.position, Quaternion.identity);
+            spawnedItem.GetComponent<Item>().IsSpawn = true;
+        }
+        else if (oneUpPrefab != null)
+        {
+            spawnedItem = Instantiate(oneUpPrefab, transform.position, Quaternion.identity);
             spawnedItem.GetComponent<Item>().IsSpawn = true;
         }
         else

@@ -123,6 +123,12 @@ public class GameManager : MonoBehaviour
         UIManager.Instance.UpdateCoins(_coin);
     }
 
+    public void AddLife()
+    {
+        _life++;
+        UIManager.Instance.UpdateLifes(_life);
+    }
+
     public void MunusLife()
     {
         _life--;

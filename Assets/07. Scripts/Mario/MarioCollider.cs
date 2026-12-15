@@ -74,6 +74,11 @@ public class MarioCollider : MonoBehaviour
 
         }
 
+        else if (collision.CompareTag("1UP"))
+        {
+            MarioCtrl.Instance.AddLife();
+        }
+
         else if (collision.CompareTag("KillArea"))
         {
             MarioCtrl.Instance.IsDead = true;
