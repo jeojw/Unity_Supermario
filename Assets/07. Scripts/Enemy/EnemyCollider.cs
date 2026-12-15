@@ -62,10 +62,12 @@ public class EnemyCollider : MonoBehaviour
     {
         Bounds bounds = enemyCol.bounds;
 
+        Vector2 checkSize = new Vector2(bounds.size.x, 0.02f);
         Vector2 headCenter = new Vector2(bounds.center.x, bounds.max.y);
-        Vector2 checkSize = new Vector2(bounds.size.x * 0.8f, 0.02f);
 
-        if (Physics2D.OverlapBox(headCenter, checkSize, 0f, 1 << LayerMask.NameToLayer("Player")) != null)
+        RaycastHit2D hit = Physics2D.BoxCast(headCenter, checkSize, 0f, Vector2.up, 0.025f, 1 << LayerMask.NameToLayer("Player"));
+
+        if (hit.collider != null && hit.fraction > 0 && hit.normal.y < -0.6f)
         {
             enemy.Stepped = true;
             enemy.IsDead = true;

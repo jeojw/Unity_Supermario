@@ -355,7 +355,7 @@ BoxCollider2D:
   m_Enabled: 1
   serializedVersion: 3
   m_Density: 1
-  m_Material: {fileID: 0}
+  m_Material: {fileID: 6200000, guid: 80d4557623d0df04d87630f5c05f2c7a, type: 2}
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0
@@ -390,7 +390,7 @@ BoxCollider2D:
     adaptiveTiling: 0
   m_AutoTiling: 0
   m_Size: {x: 0.1203755, y: 0.1601422}
-  m_EdgeRadius: 0
+  m_EdgeRadius: 0.005
 --- !u!1 &5545846094113145144
 GameObject:
   m_ObjectHideFlags: 0

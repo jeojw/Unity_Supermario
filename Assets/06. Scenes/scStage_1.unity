@@ -1169,7 +1169,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 128023312034209963, guid: 6192ec26b6064a846aa4fbe7110e1b24, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5344572683779402253, guid: 6192ec26b6064a846aa4fbe7110e1b24, type: 3}
       propertyPath: m_LocalPosition.x
@@ -4868,10 +4868,6 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 3790825723883707071, guid: d75a2de2511d5d0448468b98766e047a, type: 3}
-      propertyPath: m_Enabled
-      value: 1
-      objectReference: {fileID: 0}
     - target: {fileID: 3836249072351806825, guid: d75a2de2511d5d0448468b98766e047a, type: 3}
       propertyPath: m_Name
       value: Mario
@@ -5846,7 +5842,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2771759121684049567, guid: 06d968eead8b8a54f9775298b1b09617, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 7.0599995
+      value: 7.06
       objectReference: {fileID: 0}
     - target: {fileID: 2771759121684049567, guid: 06d968eead8b8a54f9775298b1b09617, type: 3}
       propertyPath: m_LocalPosition.y
@@ -6736,7 +6732,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2771759121684049567, guid: 06d968eead8b8a54f9775298b1b09617, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 5.7800007
+      value: 5.78
       objectReference: {fileID: 0}
     - target: {fileID: 2771759121684049567, guid: 06d968eead8b8a54f9775298b1b09617, type: 3}
       propertyPath: m_LocalPosition.y
@@ -8779,7 +8775,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 523063224743600195, guid: 4e4a6dfcc56e6c04584738b31524b69f, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 5.1399994
+      value: 5.14
       objectReference: {fileID: 0}
     - target: {fileID: 523063224743600195, guid: 4e4a6dfcc56e6c04584738b31524b69f, type: 3}
       propertyPath: m_LocalPosition.y

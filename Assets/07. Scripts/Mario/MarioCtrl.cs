@@ -308,6 +308,8 @@ public class MarioCtrl : MonoBehaviour
         {
             if (!_playDeathAnim)
             {
+                GameManager.Instance.StopBGM();
+                SoundManager.Instance.PlayEffectSFX(audioSource, SoundDataType.SFX.DEATH);
                 _playDeathAnim = true;
                 marioAnim.PlayDeath();
             }
@@ -341,6 +343,7 @@ public class MarioCtrl : MonoBehaviour
     {
         if (!_canMove || _isDead)
         {
+            marioRigidbody.bodyType = RigidbodyType2D.Kinematic;
             marioRigidbody.linearVelocity = Vector2.zero;
         }
         else
@@ -397,6 +400,7 @@ public class MarioCtrl : MonoBehaviour
             {
                 _jumpTimer = _jumpInterval;
                 _jumpStack = 0;
+                marioRigidbody.AddForce(Vector2.down * 1.5f);
             }
 
             if (_jumpStack >= 3)

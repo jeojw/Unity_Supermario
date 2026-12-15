@@ -13,6 +13,10 @@ public class BlockAnim : MonoBehaviour
         {
             blockAnim.SetTrigger("Brick");
         }
+        else if (GetComponentInParent<HiddenBlock>() != null)
+        {
+
+        }
         else if (GetComponentInParent<RandomBox>() != null)
         {
             blockAnim.SetTrigger("RandomBox");

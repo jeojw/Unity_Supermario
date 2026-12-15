@@ -1,3 +1,4 @@
+using Mono.Cecil.Cil;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -5,9 +6,11 @@ public class MarioCollider : MonoBehaviour
 {
     private bool _stepDetected = false;
     private bool _hitDetected = false;
+    private bool _groundDetected = false;
     private BoxCollider2D headCollider;
     private BoxCollider2D bodyCollider;
     private BoxCollider2D triggerCollider;
+    private Rigidbody2D marioRb;
 
     private void Awake()
     {
@@ -24,6 +27,7 @@ public class MarioCollider : MonoBehaviour
             }
         }
         triggerCollider = GetComponent<BoxCollider2D>();
+        marioRb = GetComponent<Rigidbody2D>();
     }
 
     void Start()
@@ -128,7 +132,7 @@ public class MarioCollider : MonoBehaviour
         Vector2 checkPos = new Vector2(bounds.center.x, bounds.min.y);
         Vector2 checkSize = new Vector2(bounds.size.x * 0.2f, 0.01f);
 
-        MarioCtrl.Instance.IsGrounded = Physics2D.OverlapBox(checkPos, checkSize, 0f, 
+        _groundDetected = Physics2D.OverlapBox(checkPos, checkSize, 0f, 
             (1 << LayerMask.NameToLayer("Ground")) |
             (1 << LayerMask.NameToLayer("Brick")) |
             (1 << LayerMask.NameToLayer("Pipe")) |
@@ -138,7 +142,8 @@ public class MarioCollider : MonoBehaviour
 
     private void CheckEnemyStep()
     {
-        if (MarioCtrl.Instance.IsDead)
+        if (MarioCtrl.Instance.IsDead ||
+            marioRb.linearVelocity.y > 0.0f)
         {
             return;
         }
@@ -146,7 +151,7 @@ public class MarioCollider : MonoBehaviour
         Bounds bounds = bodyCollider.bounds;
 
         Vector2 checkPos = new Vector2(bounds.center.x, bounds.min.y);
-        Vector2 checkSize = new Vector2(bounds.size.x * 0.85f, 0.1f);
+        Vector2 checkSize = new Vector2(bounds.size.x * 0.7f, 0.1f);
 
         _stepDetected = Physics2D.OverlapBox(checkPos + new Vector2(0f, checkSize.y * 0.5f), checkSize, 0f,
             1 << LayerMask.NameToLayer("Enemy")) != null;
@@ -179,6 +184,7 @@ public class MarioCollider : MonoBehaviour
         else
         {
             CheckGround();
+            MarioCtrl.Instance.IsGrounded = _groundDetected;
 
             CheckEnemyStep();
             if (_stepDetected)

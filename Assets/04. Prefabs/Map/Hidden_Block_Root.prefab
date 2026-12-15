@@ -46,6 +46,7 @@ GameObject:
   - component: {fileID: 4204300338879152453}
   - component: {fileID: 3261710769740116885}
   - component: {fileID: 8966889816919916583}
+  - component: {fileID: 7283418740489438421}
   m_Layer: 10
   m_Name: Hidden_Block
   m_TagString: HiddenBlock
@@ -304,6 +305,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a444a3dcf6ffec948828b2e2f3806a08, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HiddenBlock
+  mushroomPrefab: {fileID: 0}
+  flowerPrefab: {fileID: 0}
+  coinPrefab: {fileID: 0}
   starPrefab: {fileID: 0}
   oneUpPrefab: {fileID: 0}
-  coinPrefab: {fileID: 0}
+--- !u!114 &7283418740489438421
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3743990391229216245}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8746bb04f1ffe94449d7f4a5726064cc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BlockAnim
