@@ -4,6 +4,8 @@ using UnityEngine;
 public class MarioAnim : MonoBehaviour
 {
     private Animator marioAnim;
+    private SpriteRenderer spriteRenderer;
+    private Material marioMaterial;
     public event Action OnFinishedGiant;
     public event Action OnFinishedNormal;
     public event Action OnMarioDead;
@@ -11,6 +13,16 @@ public class MarioAnim : MonoBehaviour
     private void Awake()
     {
         marioAnim = GetComponent<Animator>();
+        spriteRenderer = GetComponent<SpriteRenderer>();
+        marioMaterial = spriteRenderer.material;
+    }
+
+    private void OnDestroy()
+    {
+        if (marioMaterial != null)
+        {
+            Destroy(marioMaterial);
+        }
     }
 
     public void SetMove(float velocity)
@@ -89,5 +101,18 @@ public class MarioAnim : MonoBehaviour
     public void DeathAnimFinished()
     {
         OnMarioDead?.Invoke();
+    }
+
+    public void SetStarColor(Color colorHat, Color colorCloth, Color colorSkin)
+    {
+        marioMaterial.SetFloat("_StarEnabled", 1f);
+        marioMaterial.SetColor("_TargetHat", colorHat);
+        marioMaterial.SetColor("_TargetCloth", colorCloth);
+        marioMaterial.SetColor("_TargetSkin", colorSkin);
+    }
+    
+    public void ResetStarColor()
+    {
+        marioMaterial.SetFloat("_StarEnabled", 0f);
     }
 }

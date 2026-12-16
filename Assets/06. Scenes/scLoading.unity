@@ -321,6 +321,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9285b87b9437e934f87e68ac9ceb3164, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
+  scoreEffect: {fileID: 1740220742767468048, guid: 42225349cd7871f45b3ac293567cbe06, type: 3}
 --- !u!114 &387793979
 MonoBehaviour:
   m_ObjectHideFlags: 0

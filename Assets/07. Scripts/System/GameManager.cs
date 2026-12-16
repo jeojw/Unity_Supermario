@@ -8,7 +8,7 @@ public class GameManager : MonoBehaviour
     public static GameManager Instance { get; private set; }
 
     [SerializeField]
-    private GameObject[] scoreEffects;
+    private GameObject scoreEffect;
     private int _score = 0;
     public int Score
     {

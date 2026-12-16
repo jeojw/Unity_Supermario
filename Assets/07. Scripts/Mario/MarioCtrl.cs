@@ -9,7 +9,8 @@ public class MarioCtrl : MonoBehaviour
     [SerializeField]
     private float _walkForce = 7.5f;
     private float _runForce = 15f;
-    private float _jumpForce = 3f;
+    private float _jumpForce = 7f;
+    private float _curJumpForce = 7f;
     private float _coversionForce = 9f;
     private float _stepForce = 6f;
     private float _maxWalkSpeed = 3f;
@@ -43,6 +44,34 @@ public class MarioCtrl : MonoBehaviour
     private float _starTime = 2.0f;
     private float _elapsedStar = 0.0f;
     private float _startStar = 0.0f;
+
+    private readonly Color[] hatColors =
+    {
+        Color.clear,
+        new Color32(12, 147, 0, 255),
+        new Color32(181, 49, 32, 255),
+        new Color32(0, 0, 0, 255)
+    };
+
+    private readonly Color[] clothColors =
+    {
+        Color.clear,
+        new Color32(234, 158, 34, 255),
+        new Color32(234, 158, 34, 255),
+        new Color32(153, 78, 0, 255)
+    };
+
+    private readonly Color[] skinColors =
+    {
+        Color.clear,
+        new Color32(255, 254, 255, 255),
+        new Color32(255, 254, 255, 255),
+        new Color32(254, 204, 197, 255)
+    };
+
+    private float _colorInterval = 0.1f;
+    private float _elapsedColorTime = 0f;
+    private int _colorIndex = 0;
 
     private bool _isDead = false;
     public bool IsDead
@@ -215,6 +244,16 @@ public class MarioCtrl : MonoBehaviour
         _curType = MarioType.FLOWER;
     }
 
+    public void ChangeToStar()
+    {
+        _isStar = true;
+    }
+
+    public void FinishedStar()
+    {
+        _isStar = false;
+    }
+
     public void FinishedDeath()
     {
         OnMarioDead?.Invoke();
@@ -229,6 +268,31 @@ public class MarioCtrl : MonoBehaviour
     public void ClearStage()
     {
         _isClear = true;
+    }
+
+    private void UpdateStarColor()
+    {
+        _elapsedColorTime += Time.time;
+
+        if (_elapsedColorTime >= _colorInterval)
+        {
+            _elapsedColorTime = 0f;
+
+            if (_colorIndex == 0)
+            {
+                marioAnim.ResetStarColor();
+            }
+            else
+            {
+                marioAnim.SetStarColor(
+                    hatColors[_colorIndex],
+                    clothColors[_colorIndex],
+                    skinColors[_colorIndex]
+                );
+            }
+
+            _colorIndex = (_colorIndex + 1) % hatColors.Length;
+        }
     }
 
     // Update is called once per frame
@@ -316,6 +380,19 @@ public class MarioCtrl : MonoBehaviour
             return;
         }
 
+        if (_isStar && _startStar <= 0.0f)
+        {
+            UpdateStarColor();
+            _startStar = Time.time;
+        }
+
+        if (_isStar && _elapsedStar >= _starTime)
+        {
+            _elapsedStar = 0.0f;
+            _startStar = 0.0f;
+            _isStar = false;
+        }
+
         if (_startInvincible > 0.0f)
         {
             _elapsedInvincible = Time.time - _startInvincible;
@@ -400,9 +477,10 @@ public class MarioCtrl : MonoBehaviour
 
                 if (_jumpTimer >= _jumpInterval)
                 {
-                    marioRigidbody.AddForce(Vector2.up * _jumpForce, ForceMode2D.Impulse);
+                    marioRigidbody.AddForce(Vector2.up * _curJumpForce, ForceMode2D.Impulse);
                     _jumpTimer = 0.0f;
                     _jumpStack++;
+                    _curJumpForce /= 2;
                 }
             }
             else
@@ -410,12 +488,14 @@ public class MarioCtrl : MonoBehaviour
                 _jumpTimer = _jumpInterval;
                 _jumpStack = 0;
                 marioRigidbody.AddForce(Vector2.down * 1.5f);
+                _curJumpForce = _jumpForce;
             }
 
             if (_jumpStack >= 3)
             {
                 _isJump = false;
                 _jumpStack = 0;
+                _curJumpForce = _jumpForce; 
             }
 
             if (_isStepped)

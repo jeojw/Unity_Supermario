@@ -75,7 +75,7 @@ public class MarioCollider : MonoBehaviour
 
         else if (collision.CompareTag("Star"))
         {
-
+            MarioCtrl.Instance.ChangeToStar();
         }
 
         else if (collision.CompareTag("1UP"))

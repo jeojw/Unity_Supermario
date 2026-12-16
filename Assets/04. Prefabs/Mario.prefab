@@ -300,7 +300,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dc9a05cd93152d141b238569b0aef1c3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MarioCtrl
-  fireball: {fileID: 7904047889131498229, guid: eb83f6a86cc75354db158c3fa16966a7, type: 3}
+  _walkForce: 7.5
 --- !u!114 &3206030796730893473
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -451,7 +451,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
+  - {fileID: 2100000, guid: 9ece340c2d16e8746a85a0f0c4d7f836, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
