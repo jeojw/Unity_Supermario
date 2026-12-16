@@ -7,16 +7,13 @@ public class MarioCtrl : MonoBehaviour
 {
     public static MarioCtrl Instance { get; private set; }
     [SerializeField]
-    private GameObject fireball;
-    private Transform shootTransform;
-    private AudioSource audioSource;
     private float _walkForce = 7.5f;
     private float _runForce = 15f;
     private float _jumpForce = 3f;
+    private float _coversionForce = 9f;
     private float _stepForce = 6f;
     private float _maxWalkSpeed = 3f;
     private float _maxRunSpeed = 5f;
-    private float _maxJumpSpeed = 6f;
     private bool _isRight = true;
     public bool IsRight
     {
@@ -72,6 +69,7 @@ public class MarioCtrl : MonoBehaviour
         set { _isStepped = value; }
     }
     private bool _isCrouch = false;
+    private bool _isConversion = false;
     private bool _canAttack = true;
     private float _fireCooldown = 0.2f;
     private float _elapsedFireCooldown = 0.0f;
@@ -104,6 +102,12 @@ public class MarioCtrl : MonoBehaviour
 
     private float h;
     private float v;
+
+    private Vector2 curVelocity;
+
+    private GameObject fireball;
+    private Transform shootTransform;
+    private AudioSource audioSource;
 
     private Rigidbody2D marioRigidbody;
     private MarioAnim marioAnim;
@@ -242,7 +246,7 @@ public class MarioCtrl : MonoBehaviour
 
             if (!_isCrouch)
             {
-                marioAnim.SetMove(Mathf.Abs(h));
+                marioAnim.SetMove(Mathf.Abs(curVelocity.x));
             }
 
             if (_isGrounded && Input.GetButton("Jump") && !_jumpPressed)
@@ -259,18 +263,13 @@ public class MarioCtrl : MonoBehaviour
                 _jumpPressed = false;
             }
 
-            if ((marioRigidbody.linearVelocity.x > 0 && h < 0) ||
-                (marioRigidbody.linearVelocity.x < 0 && h > 0))
-            {
-                marioAnim.SetAnimBoolen("Conversion", true);
-            }
 
-            else
-            {
-                marioAnim.SetAnimBoolen("Conversion", false);
-            }
+            _isConversion = (curVelocity.x > 0 && h < 0) || (curVelocity.x < 0 && h > 0);
+
+            marioAnim.SetAnimBoolen("Conversion", _isConversion);
 
             marioAnim.SetAnimBoolen("Grounded", _isGrounded);
+
             marioAnim.SetAnimBoolen("Crouching", _isCrouch);
 
             _isRun = (h != 0 && (Input.GetKey(KeyCode.RightControl) || Input.GetKey(KeyCode.LeftControl)));
@@ -359,10 +358,18 @@ public class MarioCtrl : MonoBehaviour
                 {
                     if (h > 0)
                     {
+                        if (marioRigidbody.linearVelocity.x < 0)
+                        {
+                            marioRigidbody.AddForce(-Vector2.right * _coversionForce);
+                        }
                         marioRigidbody.AddForce(_isRun ? Vector2.right * _runForce : Vector2.right * _walkForce);
                     }
                     else if (h < 0)
                     {
+                        if (marioRigidbody.linearVelocity.x > 0)
+                        {
+                            marioRigidbody.AddForce(Vector2.right * _coversionForce);
+                        }
                         marioRigidbody.AddForce(_isRun ? -Vector2.right * _runForce : -Vector2.right * _walkForce);
                     }
 
@@ -377,8 +384,10 @@ public class MarioCtrl : MonoBehaviour
                                                                marioRigidbody.linearVelocity.y);
                     }
 
+                    Debug.Log(marioRigidbody.linearVelocity);
+
                     if ((h > 0 && !_isRight) ||
-                    (h < 0 && _isRight))
+                        (h < 0 && _isRight))
                     {
                         Flip();
                     }
@@ -414,6 +423,8 @@ public class MarioCtrl : MonoBehaviour
                 marioRigidbody.AddForce(Vector2.up * _stepForce, ForceMode2D.Impulse);
                 _isStepped = false;
             }
+
+            curVelocity = marioRigidbody.linearVelocity;
         }
         else
         {
